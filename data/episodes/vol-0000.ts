@@ -64,7 +64,7 @@ const vol0000: Episode = {
     },
   ],
   readingNotes: [
-    "L'épisode est écrit comme un livre dont vous êtes le héros. Chaque scène porte un numéro. On lit la scène 1, on choisit, et le choix donne le numéro de la scène suivante. Tout ce qui s'est passé avant est déjà dans la scène où l'on arrive. Chaque scène se termine par un encadré pour les dessinateurs.",
+    "L'épisode est écrit comme un livre dont vous êtes le héros. Chaque scène porte un numéro. On lit la scène 1, on choisit, et le choix donne le numéro de la scène suivante. Tout ce qui s'est passé avant est déjà dans la scène où l'on arrive. Chaque partie s'ouvre sur une carte qui montre ses scènes et où mène chaque choix. Chaque scène se termine par un encadré pour les dessinateurs.",
     "Dans les dialogues, les indications entre parenthèses sont pour les comédiens. « (off) » signale une pensée de Théo : on l'entend, il ne la prononce pas. Les lignes en italique sans nom de personnage sont des actions.",
   ],
   characters: [
@@ -72,9 +72,9 @@ const vol0000: Episode = {
       name: "Théo Marsan",
       age: "38 ans",
       role: "Ingénieur chez Aion, co-concepteur de Kairos. Divorcé, il n'a pas vu sa fille depuis un an.",
-      look: "Grand, mince, un peu voûté. Barbe de quatre jours, poivre et sel. Pull gris col rond, jean, baskets. Un câble d'acier relie sa cheville gauche à la mallette pendant tout le premier acte. Il a l'air de quelqu'un qui dort mal depuis longtemps.",
+      look: "Grand, mince, un peu voûté. Barbe de quatre jours, poivre et sel. Pull gris col rond, jean, baskets. Un câble d'acier relie sa cheville gauche à la mallette pendant tout le premier acte. Les yeux cernés, le teint gris de quelqu'un qui dort mal depuis des mois.",
       acting:
-        "Fatigué avant même que l'histoire commence. Il parle peu, il pense beaucoup : ses pensées (« off ») doivent être plus intimes que ses répliques, presque murmurées. Il ne se met en colère qu'une ou deux fois, et ça doit surprendre. Avec Hugo, il retrouve une voix de père qu'il n'a plus utilisée depuis longtemps.",
+        "Il est déjà fatigué au début de l'histoire. Il parle peu. Ses pensées (« off ») sont plus intimes que ses répliques, presque murmurées, et souvent hésitantes : il se trompe, se reprend, n'est pas sûr de ce qu'il a vu. Il se met en colère une ou deux fois dans l'épisode. Avec Hugo, il retrouve une voix de père qu'il n'avait plus utilisée depuis longtemps.",
     },
     {
       name: "Léa Morel",
@@ -82,15 +82,15 @@ const vol0000: Episode = {
       role: "Commandante de relève. Directe, compétente, soupçonneuse.",
       look: "Cheveux châtains courts, en désordre. Chemise blanche de pilote à quatre galons, pantalon bleu marine, en chaussettes : elle n'a pas eu le temps de mettre ses chaussures. Une coupure au front, sur la droite, qui ne saigne pas puisque le sang ne coule plus.",
       acting:
-        "Des phrases courtes, des faits, aucune plainte. Elle parle comme dans un cockpit : calme, même quand c'est grave. Son humour est sec et rare. Dans la dernière minute, quand elle refuse de s'asseoir, on doit sentir pour la première fois qu'elle a peur.",
+        "Des phrases courtes, des faits, aucune plainte. Elle parle comme dans un cockpit, calmement, même quand c'est grave. Elle a un humour sec, qu'elle n'utilise pas souvent. Dans la dernière minute, quand elle refuse de s'asseoir, on peut entendre pour la première fois qu'elle a peur.",
     },
     {
       name: "Marc Delorme",
       age: "52 ans",
       role: "Responsable de la sécurité chez Aion, se présente comme médecin. Poli, calme, sans états d'âme.",
-      look: "La cinquantaine, costume anthracite parfaitement repassé, cheveux gris coupés court, alliance. Un badge Aion dans la poche intérieure. Ses gestes sont doux et précis. Il ne doit jamais avoir l'air d'un méchant de film.",
+      look: "La cinquantaine, costume anthracite parfaitement repassé, cheveux gris coupés court, alliance. Un badge Aion dans la poche intérieure. Ses gestes sont doux et précis. Rien dans son allure ne doit le désigner comme suspect : on doit pouvoir le prendre pour un vrai médecin jusqu'au badge.",
       acting:
-        "Le plus calme de tous, et c'est ce qui fait peur. Il est poli, doux, raisonnable, il ne hausse jamais le ton. Il ne doit jamais jouer le méchant. Il parle de vies humaines comme d'un problème de logistique. Quand il a peur, sa voix ne change presque pas : seule sa respiration le trahit.",
+        "Poli, doux, raisonnable. Il ne hausse jamais le ton et reste le plus calme de tous, même quand il ment. Il ne faut pas le jouer comme un méchant. Il parle des passagers un peu comme d'un problème d'organisation. Quand il commence à avoir peur, sa voix change très peu, c'est surtout sa respiration qui s'accélère.",
     },
     {
       name: "Hugo",
@@ -98,14 +98,14 @@ const vol0000: Episode = {
       role: "Assis au 24A à côté de sa mère endormie. Son chien s'appelle Biscotte.",
       look: "Cheveux bouclés, pyjama bleu à fusées sous un anorak rouge, chaussettes dépareillées. Sa mère dort au 24B, pull beige, masque de sommeil sur le front.",
       acting:
-        "Un vrai enfant de sept ans, pas un enfant de film. Il parle vite quand il a peur, il pose des questions concrètes. Quand il se réveille contre le trou, il ne pleure pas : il dit qu'il a froid, d'une toute petite voix.",
+        "Il parle vite quand il a peur, il saute d'un sujet à l'autre, il pose des questions concrètes sur sa mère, sur le bruit, sur son chien. Éviter le ton trop sage des enfants de doublage. Quand il se réveille contre le trou, il ne pleure pas, il dit qu'il a froid, d'une toute petite voix.",
     },
     {
       name: "Irène Vasseur",
       role: "Directrice des programmes d'Aion Dynamics.",
       look: "La cinquantaine, manteau long, parapluie, très calme.",
       acting:
-        "Chaleureuse en surface, sans aucune menace dans la voix. Elle ne menace pas, elle explique. C'est pire.",
+        "Chaleureuse, posée, polie. Elle parle à Théo comme une responsable des ressources humaines qui annonce une mauvaise nouvelle, et à aucun moment sa voix n'a l'air menaçante.",
     },
     {
       name: "Jade",
@@ -117,13 +117,13 @@ const vol0000: Episode = {
     },
     {
       name: "Le vieil homme du 22A",
-      age: "75 ans",
+      age: "76 ans",
       role: "Passager endormi, utilisé comme remplaçant par Delorme.",
-      look: "Pull jacquard, lunettes remontées sur le front. Il n'a pas un mot de dialogue. Tout passe par ses yeux.",
+      look: "Pull jacquard, lunettes remontées sur le front. Il n'a pas un mot de dialogue, on ne le joue qu'avec le regard.",
     },
   ],
   actingIntro:
-    "Tout l'épisode se passe dans un avion où le temps s'est presque arrêté. Personne ne crie longtemps : le silence autour est trop lourd. Les voix sont proches, souvent basses, comme dans une chambre où quelqu'un dort.",
+    "Tout l'épisode se passe dans un avion où le temps s'est presque arrêté, au milieu de deux cents personnes endormies. Les voix sont proches, souvent basses, comme dans une chambre où quelqu'un dort. On crie peu, et jamais longtemps.",
   visualNotes: [
     {
       title: "Kairos et la mallette",
@@ -153,7 +153,7 @@ const vol0000: Episode = {
       title: "Les couleurs",
       items: [
         {
-          text: "Cabine bleu-violet, l'éclairage de nuit d'un avion. Orange du feu près du trou. Vert et ambre dans le cockpit. Le bleu de Kairos dans la soute et partout où se trouve la mallette. Les scènes après l'atterrissage sont en lumière naturelle, grise. La publicité finale est la seule image chaude et gaie de l'épisode, et c'est voulu.",
+          text: "Cabine bleu-violet, l'éclairage de nuit d'un avion. Orange du feu près du trou. Vert et ambre dans le cockpit. Le bleu de Kairos dans la soute et partout où se trouve la mallette. Les scènes après l'atterrissage sont en lumière naturelle, grise. La publicité finale est la seule image chaude et gaie de l'épisode.",
         },
       ],
     },
@@ -180,7 +180,7 @@ const vol0000: Episode = {
       script: [
         { c: "Jade", d: "message vocal, que Théo a réécouté trois fois avant de s'endormir", t: "Papa, c'est Jade. Maman dit que tu viens samedi. … T'es pas obligé, hein, si t'as du travail. Comme d'habitude. Bon. Salut." },
         { a: "Le silence de la cabine figée. Le bourdonnement." },
-        { c: "Théo", d: "off", t: "Non. Non, non, non." },
+        { c: "Théo", d: "off", t: "Non. Attends. Je rêve, là. Je dois rêver." },
         { c: "Hugo", d: "tout bas, accroché à sa manche", t: "Monsieur. Ma mère, elle dort pas comme d'habitude." },
         { c: "Théo", d: "la voix pâteuse", t: "Comment ça ?" },
         { c: "Hugo", t: "Je sais pas. Elle dort pas pareil." },
@@ -214,8 +214,8 @@ const vol0000: Episode = {
         "Kairos n'a jamais été prévu pour tenir plus de deux secondes. Quatre personnes sont éveillées dans cet avion. Théo en est une.",
       ],
       script: [
-        { c: "Théo", d: "off, en lisant", t: "Activation automatique. Il s'est déclenché tout seul." },
-        { c: "Théo", d: "off", t: "Quatre conscients. Au labo, ils étaient trois. Aucun ne s'est réveillé." },
+        { c: "Théo", d: "off, en lisant", t: "Activation automatique. Tout seul ? Il peut pas faire ça tout seul. Si ? C'est moi qui ai écrit cette partie. Je crois." },
+        { c: "Théo", d: "off", t: "Quatre conscients. Au labo, ils étaient trois, et ils… Non. Pense pas à ça. Pas maintenant." },
         { c: "Théo", d: "à voix basse, à la machine", t: "Deux secondes. Tu devais tenir deux secondes." },
         { a: "Sur l'écran, 41 devient 40." },
       ],
@@ -282,7 +282,7 @@ const vol0000: Episode = {
         { a: "Il se retourne. Son regard descend sur la mallette avant de remonter vers Théo." },
         { c: "Delorme", t: "Marc Delorme. Je suis médecin. Il y a un enfant derrière vous qui a besoin de quelqu'un. Allez-y." },
         { c: "Delorme", d: "aimable", t: "Laissez-moi la valise, vous irez plus vite. Le câble se défait par en dessous, je vais vous montrer." },
-        { c: "Théo", d: "off", t: "Comment il sait ça ?" },
+        { c: "Théo", d: "off", t: "Comment il sait, pour le câble ? Il a dû le voir à l'embarquement. Peut-être. Les médecins, ça remarque des trucs." },
       ],
       drawing: {
         decor: "Rangée 22, côté hublot.",
@@ -377,8 +377,7 @@ const vol0000: Episode = {
       script: [
         { c: "Théo", d: "à mi-voix", t: "Delorme ?" },
         { a: "Rien. Le gobelet suspendu à côté du siège vide." },
-        { c: "Théo", d: "off", t: "Il savait comment détacher le câble." },
-        { c: "Théo", d: "off", t: "Médecin." },
+        { c: "Théo", d: "off", t: "Il savait comment défaire le câble. Ou alors c'est moi qui l'ai mal fermé. J'étais crevé, à Roissy. Je sais plus." },
       ],
       drawing: {
         decor: "La rangée 41, puis le 22A.",
@@ -526,7 +525,7 @@ const vol0000: Episode = {
         { c: "Léa", d: "penchée sur l'écran, très calme", t: "Regardez les tôles. Elles sont ouvertes vers l'extérieur. Un moteur qui casse, ça part en arrière, ça arrache. Là, ça a été poussé." },
         { c: "Théo", t: "Poussé par quoi ?" },
         { c: "Léa", t: "Une charge. Petite. Bien placée. Quelqu'un savait exactement où la mettre." },
-        { c: "Théo", d: "off", t: "Kairos se déclenche tout seul s'il détecte un accident grave. Il leur fallait un accident." },
+        { c: "Théo", d: "off", t: "Kairos se déclenche tout seul sur un accident grave. Donc si quelqu'un voulait le voir marcher en vrai… Non. Deux cents personnes. Personne ferait ça. Si ?" },
         { a: "On frappe doucement à la porte du cockpit." },
         { c: "Delorme", d: "derrière la porte, aimable", t: "Madame la commandante ? Marc Delorme, je suis médecin. J'ai vu votre coupure tout à l'heure. Je peux aider ?" },
       ],
@@ -781,7 +780,7 @@ const vol0000: Episode = {
         { c: "Delorme", d: "en examinant la coupure de Léa", t: "Superficiel. Vous avez eu de la chance. Un centimètre plus bas, c'était l'œil." },
         { c: "Léa", t: "Merci, docteur." },
         { c: "Delorme", d: "se tournant vers la mallette", t: "Et ce boîtier, c'est lui qui fait ce bruit ? Il vaudrait peut-être mieux l'éteindre. Je m'y connais un peu en appareils médicaux. Vous permettez ?" },
-        { c: "Théo", d: "off", t: "Il n'a pas demandé ce que c'était." },
+        { c: "Théo", d: "off", t: "Il a pas demandé ce que c'était. … Ou il l'a demandé et j'ai pas entendu. J'entends plus rien correctement, là." },
       ],
       drawing: {
         decor: "Le cockpit.",
@@ -805,7 +804,7 @@ const vol0000: Episode = {
       script: [
         { c: "Théo", d: "en s'accroupissant près du vieil homme", t: "Monsieur ? Vous m'entendez ?" },
         { a: "Le vieil homme ne peut pas répondre. Ses yeux vont du trou à Théo, de Théo au trou." },
-        { c: "Théo", d: "off", t: "Quelqu'un l'a changé de place. Quelqu'un échange." },
+        { c: "Théo", d: "off", t: "Il était pas là, lui, tout à l'heure. Il était côté couloir. J'en suis sûr. Presque sûr." },
       ],
       drawing: {
         decor: "Rangée 22.",
@@ -879,8 +878,8 @@ const vol0000: Episode = {
         "Delorme s'en va avec la mallette, sans courir, comme si elle lui avait toujours appartenu. Théo l'entend ouvrir la trappe de la soute, à l'avant. Kairos est là-dessous maintenant, avec lui, et Théo ne peut plus rien contrôler.",
       ],
       script: [
-        { c: "Théo", d: "off", t: "Il descend en soute. Il ne va pas l'éteindre. Il a besoin du temps qui reste, comme moi." },
-        { c: "Théo", d: "off", t: "Quarante et une minutes. Il en reste vingt, peut-être." },
+        { c: "Théo", d: "off", t: "Il descend en soute. Pour l'éteindre ? Non. Il a besoin du temps qui reste, comme moi. Enfin, je crois. J'espère que je me trompe." },
+        { c: "Théo", d: "off", t: "Il en reste combien ? Vingt minutes ? J'ai pas regardé l'écran. J'aurais dû regarder." },
       ],
       drawing: {
         decor: "L'allée, vers l'avant.",
@@ -1080,7 +1079,7 @@ const vol0000: Episode = {
         { c: "Léa", d: "en bouclant sa ceinture", t: "Si tu t'es trompé, je te le ferai payer." },
         { c: "Théo", t: "Si je me suis trompé, tu ne pourras pas." },
         { a: "Elle sourit presque. Ses paupières tombent." },
-        { c: "Théo", d: "off", t: "Elle dort. Elle va vivre." },
+        { c: "Théo", d: "off", t: "Elle dort. Ça veut dire qu'elle s'en sort. Normalement. Si j'ai bien compris ma propre machine." },
         { a: "La fatigue monte, lourde, chaude." },
         { c: "Théo", d: "off, presque un murmure", t: "Jade." },
       ],
@@ -1130,8 +1129,8 @@ const vol0000: Episode = {
         "Le bruit revient d'un coup. Sur les écrans des sièges, le numéro du vol réapparaît : IC 482. L'avion se pose à Shannon cinquante minutes plus tard. Deux morts : Marc Delorme et la commandante de relève, qui était debout dans le cockpit au moment de la dépressurisation.",
       ],
       script: [
-        { c: "Théo", d: "off", t: "Léa est debout là-haut. Elle ne s'assoira pas." },
-        { c: "Théo", d: "off", t: "Je suis désolé." },
+        { c: "Théo", d: "off", t: "Léa est debout là-haut. Je lui ai pas dit de s'asseoir. Pourquoi je lui ai pas dit ?" },
+        { c: "Théo", d: "off", t: "Pardon. Je… Pardon." },
       ],
       drawing: {
         decor: "Rangée 41, puis le tarmac de Shannon.",
@@ -1202,7 +1201,7 @@ const vol0000: Episode = {
       choices: [],
       ending: {
         summary: "Aion tombe, Théo aussi. Kairos survit.",
-        morale: "La vérité coûte cher à celui qui la dit, et presque rien à ceux qui en profitent. C'est pourtant la seule chose qu'on ne regrette pas.",
+        morale: "La vérité ne sauve presque jamais celui qui la dit. Elle sauve ceux qui viendront après lui.",
       },
     },
     {
@@ -1233,7 +1232,7 @@ const vol0000: Episode = {
       choices: [],
       ending: {
         summary: "Théo retrouve sa fille. Aion vend Kairos.",
-        morale: "On peut acheter le silence de quelqu'un au prix de ce qu'il aime le plus. Ce n'est pas lui qui paie, ce sont ceux qui viendront après.",
+        morale: "Un silence acheté ne disparaît jamais. Il attend, quelque part, sa prochaine victime.",
       },
     },
     {
@@ -1261,7 +1260,7 @@ const vol0000: Episode = {
       choices: [],
       ending: {
         summary: "Hugo vit. Théo meurt, et on l'accuse.",
-        morale: "Sauver quelqu'un ne protège pas votre nom. Ce sont les survivants qui racontent l'histoire, et pas toujours les bons.",
+        morale: "On peut donner sa vie pour un enfant et mourir coupable aux yeux de tous. Les héros n'ont pas de témoins. Les menteurs en ont toujours un.",
       },
     },
     {
@@ -1290,7 +1289,7 @@ const vol0000: Episode = {
       choices: [],
       ending: {
         summary: "Kairos a été coupé trop tôt.",
-        morale: "Tout couper d'un coup donne l'impression d'agir. Parfois, c'est seulement refuser de choisir.",
+        morale: "Refuser de choisir, c'est encore choisir. Souvent le pire.",
       },
     },
     {
@@ -1299,11 +1298,11 @@ const vol0000: Episode = {
       act: "fins",
       body: [
         "Léa ne le croit pas. Elle retourne au cockpit. Théo reste attaché au 40C.",
-        "Il ne s'endort pas. Il comprend pourquoi.",
+        "Il ne s'endort pas. Il met un long moment à comprendre pourquoi.",
         "Le rapport retient la version du seul survivant qui était éveillé avec lui : Marc Delorme, médecin, témoin capital. Quelques mois plus tard, à la télévision, dans une salle d'attente, une publicité : un avion au coucher du soleil, une famille qui dort paisiblement. « Kairos. Chaque seconde compte. Bientôt à bord de tous nos appareils. »",
       ],
       script: [
-        { c: "Théo", d: "off", t: "Je ne dors pas. Je ne vais pas dormir." },
+        { c: "Théo", d: "off", t: "Je dors pas. Pourquoi je dors pas ? … Ah. D'accord. D'accord." },
         { c: "Delorme", d: "au loin, à Léa, très doux", t: "Vous avez bien fait, commandante. On ne pouvait pas prendre de risque." },
       ],
       drawing: {
@@ -1315,7 +1314,7 @@ const vol0000: Episode = {
       choices: [],
       ending: {
         summary: "Delorme survit et accuse Théo.",
-        morale: "Face à quelqu'un qui doute, une émotion ne suffit pas. Il faut des faits, et celui qui ment les a souvent mieux préparés.",
+        morale: "Dans la panique, on n'écoute pas celui qui dit vrai. On écoute celui qui a l'air calme.",
       },
     },
     {
@@ -1329,7 +1328,7 @@ const vol0000: Episode = {
       ],
       script: [
         { a: "Le vieil homme le regarde jusqu'au bout." },
-        { c: "Théo", d: "off", t: "Il dormait. Il ne saura jamais rien." },
+        { c: "Théo", d: "off", t: "Il dormait. Il saura jamais rien. C'est ce qu'il a dit, Delorme. C'est bien ce qu'il a dit, hein ?" },
       ],
       drawing: {
         decor: "Rangée 22, puis l'appartement de Théo.",
@@ -1340,7 +1339,7 @@ const vol0000: Episode = {
       choices: [],
       ending: {
         summary: "Tout le monde vit, sauf un vieil homme.",
-        morale: "Il suffit de détourner les yeux une fois. Ensuite, on n'est plus témoin, on est complice, même si personne ne le saura jamais.",
+        morale: "Pas besoin de tuer quelqu'un pour avoir sa mort sur la conscience. Il suffit de regarder ailleurs au bon moment.",
       },
     },
   ],

@@ -61,6 +61,7 @@ export function analyze(ep: Episode): Analysis {
       else if (!parents[t].includes(s.id)) parents[t].push(s.id);
     }
     if (!isEnding(s) && targets(s).length === 0) issues.push(`La scène ${s.id} n'a ni choix ni fin (cul-de-sac).`);
+    if (s.ending && !s.ending.morale?.trim()) issues.push(`La fin ${s.id} (« ${s.title} ») n'a pas de morale.`);
   }
 
   const through: Record<number, number> = {};

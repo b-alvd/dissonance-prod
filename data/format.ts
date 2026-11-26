@@ -12,6 +12,7 @@ export const SERIES = {
     `${FORMAT.episodesPerSeason} épisodes par saison.`,
     `Entre ${FORMAT.minChoices} et ${FORMAT.maxChoices} choix à faire dans chaque épisode.`,
     "Une finalité pour chaque épisode : un choix fait dans un épisode n'influe jamais sur les choix d'un autre épisode.",
+    "Chaque fin doit avoir une morale.",
     "Lorsque la fin de la série sera actée, tous les épisodes devront avoir un point commun, une sorte de réponse universelle.",
   ],
 };

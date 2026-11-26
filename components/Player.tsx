@@ -97,8 +97,8 @@ export default function Player({ ep, from, minChoices, maxChoices, facts }: Prop
           </div>
         )}
         <div className="grow" style={{ display: "flex", gap: 4, marginLeft: started ? 0 : "auto" }}>
-          <button className="btn btn-ghost btn-sm" aria-pressed={sound} onClick={() => setSound((v) => !v)}>Son</button>
-          {started && <button className="btn btn-ghost btn-sm" aria-pressed={notes} onClick={() => setNotes((v) => !v)}>Dessin</button>}
+          <button className="btn btn-ghost btn-sm tgl" aria-pressed={sound} title={sound ? "Couper le son" : "Activer le son"} onClick={() => setSound((v) => !v)}>Son</button>
+          {started && <button className="btn btn-ghost btn-sm tgl" aria-pressed={notes} title={notes ? "Masquer les notes de dessin" : "Afficher les notes de dessin"} onClick={() => setNotes((v) => !v)}>Dessin</button>}
           {started && <button className="btn btn-ghost btn-sm" onClick={() => setDrawer(true)}>Parcours</button>}
         </div>
       </div>
