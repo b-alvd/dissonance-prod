@@ -12,7 +12,7 @@ export interface NavSeason {
 }
 
 const SUBPAGES = [
-  { path: "/resume", label: "Résumé et univers" },
+  { path: "/resume", label: "Résumé" },
   { path: "/personnages", label: "Personnages" },
   { path: "/direction", label: "Direction artistique" },
   { path: "/scenes", label: "Scènes" },

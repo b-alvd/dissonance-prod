@@ -21,12 +21,6 @@ export default async function Direction({ params }: { params: Promise<{ slug: st
             <div className="panel-body prose">{sec.items.map((it, i) => <p key={i} style={{ fontSize: 15.5 }}>{it.text}</p>)}</div>
           </section>
         ))}
-        {ep.readingNotes && (
-          <section className="panel">
-            <div className="panel-head"><h2 className="h2">Lire le script</h2></div>
-            <div className="panel-body prose">{ep.readingNotes.map((p, i) => <p key={i} style={{ fontSize: 15.5 }}>{p}</p>)}</div>
-          </section>
-        )}
       </div>
     </>
   );

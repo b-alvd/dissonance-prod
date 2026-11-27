@@ -15,4 +15,12 @@ export const SERIES = {
     "Chaque fin doit avoir une morale.",
     "Lorsque la fin de la série sera actée, tous les épisodes devront avoir un point commun, une sorte de réponse universelle.",
   ],
+  /** Version courte des règles, pour l'accueil. */
+  short: [
+    `${FORMAT.episodesPerSeason} épisodes par saison`,
+    `${FORMAT.minChoices} à ${FORMAT.maxChoices} choix par épisode`,
+    "Des épisodes indépendants",
+    "Une morale par fin",
+    "Un point commun à la fin de la série",
+  ],
 };

@@ -64,13 +64,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="panel">
-        <ol className="home-rules" style={{ margin: 0, padding: 0 }}>
-          {SERIES.rules.map((r, i) => (
-            <li key={i}><b>{i + 1}</b><span>{r}</span></li>
-          ))}
-        </ol>
-      </section>
+      <ul className="home-rules">
+        {SERIES.short.map((r) => <li key={r}>{r}</li>)}
+      </ul>
     </div>
   );
 }

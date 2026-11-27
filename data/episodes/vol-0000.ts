@@ -72,7 +72,7 @@ const vol0000: Episode = {
       name: "Théo Marsan",
       age: "38 ans",
       role: "Ingénieur chez Aion, co-concepteur de Kairos. Divorcé, il n'a pas vu sa fille depuis un an.",
-      look: "Grand, mince, un peu voûté. Barbe de quatre jours, poivre et sel. Pull gris col rond, jean, baskets. Un câble d'acier relie sa cheville gauche à la mallette pendant tout le premier acte. Les yeux cernés, le teint gris de quelqu'un qui dort mal depuis des mois.",
+      look: "Grand et maigre, le dos un peu rond. Une barbe de quelques jours qui grisonne, des cernes, le teint gris de quelqu'un qui ne dort plus depuis des mois. Pull gris, jean, baskets. Pendant tout le premier acte, un câble d'acier relie sa cheville gauche à la mallette.",
       acting:
         "Il est déjà fatigué au début de l'histoire. Il parle peu. Ses pensées (« off ») sont plus intimes que ses répliques, presque murmurées, et souvent hésitantes : il se trompe, se reprend, n'est pas sûr de ce qu'il a vu. Il se met en colère une ou deux fois dans l'épisode. Avec Hugo, il retrouve une voix de père qu'il n'avait plus utilisée depuis longtemps.",
     },
@@ -80,7 +80,7 @@ const vol0000: Episode = {
       name: "Léa Morel",
       age: "41 ans",
       role: "Commandante de relève. Directe, compétente, soupçonneuse.",
-      look: "Cheveux châtains courts, en désordre. Chemise blanche de pilote à quatre galons, pantalon bleu marine, en chaussettes : elle n'a pas eu le temps de mettre ses chaussures. Une coupure au front, sur la droite, qui ne saigne pas puisque le sang ne coule plus.",
+      look: "Cheveux châtains courts, pas coiffés. Chemise blanche de pilote à quatre galons, pantalon bleu marine, et en chaussettes : elle n'a pas eu le temps de mettre ses chaussures. Une coupure au front, côté droit, qui ne saigne pas, puisque le sang ne coule plus.",
       acting:
         "Des phrases courtes, des faits, aucune plainte. Elle parle comme dans un cockpit, calmement, même quand c'est grave. Elle a un humour sec, qu'elle n'utilise pas souvent. Dans la dernière minute, quand elle refuse de s'asseoir, on peut entendre pour la première fois qu'elle a peur.",
     },
@@ -88,7 +88,7 @@ const vol0000: Episode = {
       name: "Marc Delorme",
       age: "52 ans",
       role: "Responsable de la sécurité chez Aion, se présente comme médecin. Poli, calme, sans états d'âme.",
-      look: "La cinquantaine, costume anthracite parfaitement repassé, cheveux gris coupés court, alliance. Un badge Aion dans la poche intérieure. Ses gestes sont doux et précis. Rien dans son allure ne doit le désigner comme suspect : on doit pouvoir le prendre pour un vrai médecin jusqu'au badge.",
+      look: "La cinquantaine, costume anthracite impeccable, cheveux gris coupés court, une alliance. Des gestes doux et précis. Rien chez lui n'attire l'œil : il a tout d'un vrai médecin, jusqu'à ce qu'on trouve le badge Aion dans sa poche intérieure.",
       acting:
         "Poli, doux, raisonnable. Il ne hausse jamais le ton et reste le plus calme de tous, même quand il ment. Il ne faut pas le jouer comme un méchant. Il parle des passagers un peu comme d'un problème d'organisation. Quand il commence à avoir peur, sa voix change très peu, c'est surtout sa respiration qui s'accélère.",
     },
@@ -96,14 +96,14 @@ const vol0000: Episode = {
       name: "Hugo",
       age: "7 ans",
       role: "Assis au 24A à côté de sa mère endormie. Son chien s'appelle Biscotte.",
-      look: "Cheveux bouclés, pyjama bleu à fusées sous un anorak rouge, chaussettes dépareillées. Sa mère dort au 24B, pull beige, masque de sommeil sur le front.",
+      look: "Cheveux bouclés, un anorak rouge par-dessus son pyjama bleu à fusées, deux chaussettes qui ne vont pas ensemble. Sa mère dort à côté, au 24B, en pull beige, le masque de sommeil remonté sur le front.",
       acting:
         "Il parle vite quand il a peur, il saute d'un sujet à l'autre, il pose des questions concrètes sur sa mère, sur le bruit, sur son chien. Éviter le ton trop sage des enfants de doublage. Quand il se réveille contre le trou, il ne pleure pas, il dit qu'il a froid, d'une toute petite voix.",
     },
     {
       name: "Irène Vasseur",
       role: "Directrice des programmes d'Aion Dynamics.",
-      look: "La cinquantaine, manteau long, parapluie, très calme.",
+      look: "La cinquantaine, un long manteau, un parapluie. Elle ne s'agite jamais.",
       acting:
         "Chaleureuse, posée, polie. Elle parle à Théo comme une responsable des ressources humaines qui annonce une mauvaise nouvelle, et à aucun moment sa voix n'a l'air menaçante.",
     },
@@ -111,7 +111,7 @@ const vol0000: Episode = {
       name: "Jade",
       age: "10 ans",
       role: "La fille de Théo, à Montréal.",
-      look: "Cheveux longs, appareil dentaire.",
+      look: "Cheveux longs, un appareil dentaire.",
       acting:
         "On ne l'entend que deux ou trois fois. Une voix de dix ans qui fait semblant que ça ne lui fait rien. Son « Salut » à la fin du message vocal, au début de l'épisode, doit revenir en tête du spectateur à chaque fin.",
     },
@@ -119,7 +119,7 @@ const vol0000: Episode = {
       name: "Le vieil homme du 22A",
       age: "76 ans",
       role: "Passager endormi, utilisé comme remplaçant par Delorme.",
-      look: "Pull jacquard, lunettes remontées sur le front. Il n'a pas un mot de dialogue, on ne le joue qu'avec le regard.",
+      look: "Pull jacquard, lunettes remontées sur le front. Il ne dit pas un mot, tout passe par son regard.",
     },
   ],
   actingIntro:
@@ -128,33 +128,28 @@ const vol0000: Episode = {
     {
       title: "Kairos et la mallette",
       items: [
-        {
-          text: "La mallette est grise, rigide, marquée du logo d'Aion Dynamics, avec un code à quatre chiffres. Dedans, dans une mousse grise découpée, Kairos : un boîtier gris mat aux coins arrondis, un anneau de lumière bleue qui pulse comme une respiration, un petit écran monochrome, et sur le côté une cartouche noire, le module de mémoire. Chaque fois que Kairos est à l'image, la poussière en suspension autour de lui frémit en petites ondes concentriques. Pour le son : un bourdonnement très bas, deux notes presque identiques qui sonnent faux ensemble, présent dans toutes les scènes à bord. Il s'arrête net quand le temps repart.",
-        },
+        { text: "Une mallette grise et rigide, au logo d'Aion Dynamics, fermée par un code à quatre chiffres. À l'intérieur, calé dans la mousse, Kairos : un boîtier gris mat aux coins arrondis, un anneau bleu qui pulse lentement, un petit écran, et sur le côté une cartouche noire, le module de mémoire. Dès qu'il est à l'image, la poussière autour de lui frémit en petites ondes." },
+        { text: "Côté son, un bourdonnement très bas, deux notes presque pareilles qui sonnent faux. On l'entend dans toutes les scènes à bord, et il s'arrête net quand le temps repart." },
       ],
     },
     {
       title: "L'avion",
       items: [
-        {
-          text: "Long-courrier bimoteur de la compagnie fictive Icaria Airlines, sans logo réel. Cabine économique en 3-3-3, sièges A-B-C côté gauche. Delorme au 22A, Théo au 23A, Hugo au 24A et sa mère au 24B, tous côté hublot gauche, juste à hauteur du moteur 1. La paroi est percée entre les rangées 22 et 24. La rangée 41 est la dernière, contre l'office arrière. À l'avant, un escalier étroit monte au compartiment de repos de l'équipage, et une trappe au sol descend vers la soute.",
-        },
+        { text: "Un long-courrier d'Icaria Airlines, une compagnie inventée, sans vrai logo. En éco, les sièges sont en 3-3-3. Côté hublot gauche, au niveau du moteur 1 : Delorme au 22A, Théo au 23A, Hugo au 24A et sa mère au 24B. Le trou dans la paroi est entre les rangées 22 et 24." },
+        { text: "La rangée 41 est la dernière, contre l'office. À l'avant, un petit escalier monte au repos de l'équipage, et une trappe dans le sol descend à la soute." },
       ],
     },
     {
       title: "Le temps ralenti",
       items: [
-        {
-          text: "Rien ne bouge, sauf ceux qui sont éveillés. Les gouttes, les poussières, la fumée restent suspendues. Le feu du moteur est figé comme du verre orange. L'éclat qui vise Hugo avance très lentement : il faut le dessiner un peu plus près à chaque retour au 24A. Quand quelqu'un s'endort, c'est brutal, au milieu d'un geste, toujours en trois temps : les yeux ouverts, les paupières qui tombent, la tête qui bascule. Quand quelqu'un se réveille parce qu'on l'a mis en danger, il ne peut pas bouger : seuls ses yeux s'ouvrent.",
-        },
+        { text: "Tout est figé sauf ceux qui sont éveillés : les gouttes, la poussière et la fumée restent en l'air, et le feu du moteur ressemble à du verre orange. L'éclat qui vise Hugo avance à peine. On le dessine un peu plus près à chaque retour au 24A." },
+        { text: "Quand quelqu'un s'endort, il part d'un coup, en plein geste, en trois images : les yeux ouverts, les paupières qui tombent, la tête qui bascule. Quand on met quelqu'un en danger, il se réveille sans pouvoir bouger : seuls ses yeux s'ouvrent." },
       ],
     },
     {
       title: "Les couleurs",
       items: [
-        {
-          text: "Cabine bleu-violet, l'éclairage de nuit d'un avion. Orange du feu près du trou. Vert et ambre dans le cockpit. Le bleu de Kairos dans la soute et partout où se trouve la mallette. Les scènes après l'atterrissage sont en lumière naturelle, grise. La publicité finale est la seule image chaude et gaie de l'épisode.",
-        },
+        { text: "Bleu-violet dans la cabine, la lumière de nuit d'un avion. Orange près du trou, à cause du feu. Vert et ambre dans le cockpit. Le bleu de Kairos partout où se trouve la mallette. Après l'atterrissage, une lumière naturelle et grise. Seule la publicité de la fin est chaude et gaie." },
       ],
     },
   ],
@@ -186,14 +181,14 @@ const vol0000: Episode = {
         { c: "Hugo", t: "Je sais pas. Elle dort pas pareil." },
       ],
       drawing: {
-        decor: "Cabine éco, côté gauche, rangées 22 à 25, configuration 3-3-3. Théo au 23A, côté hublot. La mallette à ses pieds, câble d'acier jusqu'à sa cheville.",
-        personnages: "Théo qui se réveille. Hugo debout entre les sièges derrière lui. Tous les autres figés en plein mouvement. Au 22A, juste devant Théo, on devine de dos un homme en costume sombre : il ne bouge pas, mais il ne dort pas non plus. Il ne faut pas le montrer davantage.",
-        lumiere: "Éclairage de nuit, bleu-violet. La lueur bleue de la mallette éclaire le bas des sièges.",
+        decor: "La cabine éco, côté gauche, rangées 22 à 25, sièges en 3-3-3. Théo au 23A, contre le hublot, la mallette à ses pieds et le câble jusqu'à sa cheville.",
+        personnages: "Théo qui se réveille, Hugo debout entre les sièges derrière lui, tous les autres figés en plein mouvement. Au 22A, juste devant Théo, un homme en costume sombre, vu de dos : il ne bouge pas, mais il ne dort pas non plus. On n'en montre pas plus.",
+        lumiere: "La lumière de nuit, bleu-violet. La lueur bleue de la mallette éclaire le bas des sièges.",
         plans: [
-          "Gros plan : les yeux de Théo qui s'ouvrent.",
-          "Plan sur le câble entre la cheville de Théo et la mallette, la lumière bleue à travers la fermeture.",
-          "Plan large : la cabine immobile, l'arc d'eau suspendu au premier plan.",
-          "Contrechamp : Hugo, sérieux, dans l'interstice entre deux sièges.",
+          "Gros plan sur les yeux de Théo qui s'ouvrent.",
+          "Le câble qui va de sa cheville à la mallette, et le bleu qui passe par la fermeture.",
+          "Plan large sur la cabine immobile, avec l'arc d'eau suspendu au premier plan.",
+          "Contrechamp : Hugo, très sérieux, entre deux sièges.",
         ],
       },
       choices: [
@@ -221,13 +216,13 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "Le 23A, la mallette ouverte sur les genoux de Théo.",
-        personnages: "Théo seul, penché sur l'appareil.",
-        lumiere: "La lumière bleue de Kairos monte vers son visage, par en dessous. C'est la scène la plus bleue de l'épisode.",
+        personnages: "Théo, seul, penché sur l'appareil.",
+        lumiere: "Le bleu de Kairos éclaire son visage par en dessous. C'est la scène la plus bleue de l'épisode.",
         plans: [
-          "Plan sur la mallette qui s'ouvre, la mousse grise découpée, le boîtier.",
-          "Inserts successifs sur les trois lignes de l'écran.",
-          "Gros plan sur Théo qui lit « 4 ».",
-          "Détail : autour de Kairos, la poussière en suspension frémit en petites ondes concentriques. C'est la signature visuelle de l'appareil, à reproduire chaque fois qu'il est à l'image.",
+          "La mallette qui s'ouvre sur la mousse grise et le boîtier.",
+          "Les trois lignes de l'écran, l'une après l'autre.",
+          "Gros plan sur Théo quand il lit « 4 ».",
+          "Autour de Kairos, la poussière frémit en petites ondes. On retrouve ce détail à chaque fois qu'il est à l'image.",
         ],
       },
       choices: [
@@ -253,13 +248,13 @@ const vol0000: Episode = {
         { c: "Théo", t: "Oui. C'est sûrement pour ça." },
       ],
       drawing: {
-        decor: "Rangée 24, côté hublot. Un trou de la taille d'un poing dans la paroi, les bords du panneau intérieur retroussés vers l'intérieur.",
-        personnages: "Hugo au 24A, sa mère endormie au 24B. Théo penché par-dessus le dossier. Au 22A, l'homme en costume, de dos, toujours immobile.",
-        lumiere: "Un filet de lumière orange entre par le trou : le feu du moteur, dehors. Des cristaux de givre suspendus autour.",
+        decor: "Rangée 24, côté hublot. Un trou gros comme un poing dans la paroi, le panneau retroussé vers l'intérieur.",
+        personnages: "Hugo au 24A, sa mère endormie au 24B, Théo penché par-dessus le dossier. Au 22A, l'homme en costume, toujours de dos, toujours immobile.",
+        lumiere: "Un filet orange entre par le trou, le feu du moteur dehors. Des cristaux de givre flottent autour.",
         plans: [
-          "Plan serré : l'éclat en suspension, la tempe d'Hugo nette derrière. La distance doit se lire tout de suite.",
-          "Plan sur Théo, éclairé en orange d'un côté et en bleu de l'autre.",
-          "Très gros plan sur l'éclat avec un repère fixe derrière lui (le bord d'une étiquette), pour qu'on voie qu'il a avancé entre deux images.",
+          "Plan serré sur l'éclat en l'air, avec la tempe d'Hugo nette juste derrière. On voit tout de suite qu'il est tout près.",
+          "Théo, une joue dans l'orange, l'autre dans le bleu.",
+          "Très gros plan sur l'éclat devant un repère fixe, le bord d'une étiquette, pour qu'on voie qu'il a avancé d'une image à l'autre.",
         ],
       },
       choices: [
@@ -286,12 +281,12 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "Rangée 22, côté hublot.",
-        personnages: "Delorme, la cinquantaine, costume anthracite parfaitement repassé, cheveux gris coupés court, une alliance. Il est le seul passager éveillé qui n'a pas l'air surpris.",
-        lumiere: "Bleu de nuit. Pas de lumière sur son visage, sauf le reflet bleu de la mallette quand Théo s'approche.",
+        personnages: "Delorme : la cinquantaine, costume anthracite impeccable, cheveux gris courts, une alliance. Le seul éveillé que rien n'a l'air de surprendre.",
+        lumiere: "Bleu de nuit. Son visage reste dans l'ombre, sauf quand Théo approche et que la mallette y met un reflet bleu.",
         plans: [
-          "Plan subjectif de Théo qui se penche : Delorme, déjà tourné vers lui.",
-          "Gros plan sur le regard de Delorme qui descend vers la mallette.",
-          "Plan sur la main tendue de Delorme.",
+          "Vu par Théo qui se penche : Delorme est déjà tourné vers lui.",
+          "Gros plan sur son regard qui descend vers la mallette.",
+          "Sa main tendue.",
         ],
       },
       choices: [
@@ -320,12 +315,12 @@ const vol0000: Episode = {
         { c: "Léa", t: "C'est quoi ?" },
       ],
       drawing: {
-        decor: "L'allée en enfilade, puis la rangée 41, contre l'office arrière, rideau entrouvert.",
-        personnages: "Théo portant Hugo, la mallette traînée au bout du câble. Hugo endormi au 41A. Léa debout dans l'allée : la quarantaine, cheveux châtains courts en désordre, chemise blanche à quatre galons, pantalon bleu marine, en chaussettes, coupure au front.",
-        lumiere: "Bleu de nuit, lumière plus chaude de l'office au fond.",
+        decor: "L'allée vue en enfilade, jusqu'à la rangée 41, contre l'office arrière, rideau entrouvert.",
+        personnages: "Théo qui porte Hugo et traîne la mallette au bout du câble. Hugo qui s'endort au 41A. Léa debout dans l'allée : la quarantaine, cheveux châtains courts en bataille, chemise blanche à quatre galons, pantalon bleu marine, en chaussettes, une coupure au front.",
+        lumiere: "Bleu de nuit, et au fond la lumière plus chaude de l'office.",
         plans: [
-          "Travelling : Théo et Hugo entre les dormeurs figés.",
-          "L'endormissement en trois images, toujours dessiné de la même façon : yeux ouverts, paupières qui tombent, tête qui bascule. C'est brutal, sans transition.",
+          "Travelling sur Théo et Hugo entre les dormeurs.",
+          "Hugo qui s'endort, en trois images, toujours les mêmes : les yeux ouverts, les paupières qui tombent, la tête qui bascule. D'un coup.",
           "Contrechamp sur Léa, immobile.",
         ],
       },
@@ -353,12 +348,12 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "Rangée 24.",
-        personnages: "Théo arc-bouté sur l'éclat. Hugo qui pleure. Léa qui arrive, en chaussettes.",
-        lumiere: "Orange du trou sur les mains de Théo.",
+        personnages: "Théo arc-bouté sur l'éclat, Hugo qui pleure, Léa qui arrive en chaussettes.",
+        lumiere: "L'orange du trou sur les mains de Théo.",
         plans: [
-          "Plan sur l'effort de Théo.",
-          "Insert : ses paumes collées au métal givré.",
-          "Arrivée de Léa de face dans l'allée.",
+          "Théo qui force de tout son poids.",
+          "Ses paumes collées au métal givré.",
+          "Léa qui arrive de face, dans l'allée.",
         ],
       },
       choices: [
@@ -381,11 +376,11 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "La rangée 41, puis le 22A.",
-        personnages: "Hugo endormi. Puis le 22A vide.",
+        personnages: "Hugo endormi, puis le 22A vide.",
         lumiere: "Bleu de nuit.",
         plans: [
-          "Plan sur Hugo qui s'endort.",
-          "Plan fixe sur le siège 22A vide, la ceinture défaite, un gobelet suspendu en l'air à côté.",
+          "Hugo qui s'endort.",
+          "Le 22A vide, ceinture défaite, un gobelet qui flotte à côté. Plan fixe.",
           "Gros plan sur Théo.",
         ],
       },
@@ -421,12 +416,12 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "Rangée 41.",
-        personnages: "Théo et Léa de part et d'autre de l'allée, Hugo endormi entre eux.",
-        lumiere: "Bleu de nuit, office chaud au fond.",
+        personnages: "Théo et Léa de chaque côté de l'allée, Hugo endormi entre eux.",
+        lumiere: "Bleu de nuit, et la lumière chaude de l'office au fond.",
         plans: [
-          "Plan large à trois.",
-          "Plan serré sur Léa qui comprend.",
-          "Sur « Et qui ? », plan qui remonte l'allée vers l'avant, jusqu'à la silhouette au 22A (ou le siège vide).",
+          "Plan large sur les trois.",
+          "Plan serré sur Léa quand elle comprend.",
+          "Sur « Et qui ? », on remonte l'allée vers l'avant jusqu'au 22A : la silhouette, ou le siège vide.",
         ],
       },
       choices: [
@@ -450,7 +445,10 @@ const vol0000: Episode = {
         decor: "Rangée 41.",
         personnages: "Léa face à Théo, la main tendue vers le câble.",
         lumiere: "Bleu de nuit.",
-        plans: ["Champ-contrechamp serré.", "Plan sur la main de Léa qui saisit le câble."],
+        plans: [
+          "Champ-contrechamp serré.",
+          "La main de Léa qui attrape le câble.",
+        ],
       },
       choices: [
         { label: "La laisser prendre la mallette", to: 14 },
@@ -474,13 +472,13 @@ const vol0000: Episode = {
         { c: "Delorme", t: "Vous voyez. On se comprend." },
       ],
       drawing: {
-        decor: "L'office arrière : chariots, rangements métalliques, plan de travail en inox.",
+        decor: "L'office arrière : chariots, rangements en métal, plan de travail en inox.",
         personnages: "Delorme de dos, penché sur la mallette ouverte. Théo à l'entrée.",
-        lumiere: "Lumière chaude de l'office, et le bleu de Kairos sur les mains de Delorme.",
+        lumiere: "La lumière chaude de l'office, et le bleu de Kairos sur les mains de Delorme.",
         plans: [
-          "Plan sur le rideau que Théo écarte.",
-          "Insert : les doigts de Delorme sur la cartouche noire.",
-          "Insert : l'écran, « RETRAIT DU MODULE : ARRÊT IMMÉDIAT ».",
+          "Théo qui écarte le rideau.",
+          "Les doigts de Delorme sur la cartouche noire.",
+          "L'écran : « RETRAIT DU MODULE : ARRÊT IMMÉDIAT ».",
         ],
       },
       choices: [
@@ -504,10 +502,13 @@ const vol0000: Episode = {
         { c: "Théo", t: "Ce n'est pas un bagage." },
       ],
       drawing: {
-        decor: "L'avant de la cabine, porte avant gauche, l'office avant, l'escalier étroit vers le compartiment de repos.",
-        personnages: "Léa, une main contre le mur. Théo face à elle.",
-        lumiere: "Lumière blanche plus crue à l'avant.",
-        plans: ["Plan large de leur rencontre.", "Champ-contrechamp serré."],
+        decor: "L'avant de la cabine : la porte avant gauche, l'office avant, le petit escalier qui monte au repos de l'équipage.",
+        personnages: "Léa, une main contre le mur, et Théo en face.",
+        lumiere: "Une lumière blanche, plus crue qu'à l'arrière.",
+        plans: [
+          "Plan large quand ils se retrouvent.",
+          "Champ-contrechamp serré.",
+        ],
       },
       choices: [
         { label: "Tout lui dire sur Kairos", to: 18 },
@@ -530,14 +531,14 @@ const vol0000: Episode = {
         { c: "Delorme", d: "derrière la porte, aimable", t: "Madame la commandante ? Marc Delorme, je suis médecin. J'ai vu votre coupure tout à l'heure. Je peux aider ?" },
       ],
       drawing: {
-        decor: "Le cockpit : deux sièges pilotes, deux strapontins derrière, écrans.",
-        personnages: "Les pilotes endormis. Léa penchée sur l'écran. Théo derrière. Delorme dans l'encadrement de la porte.",
-        lumiere: "Vert et ambre des écrans. Voyants rouges « FIRE » figés.",
+        decor: "Le cockpit : deux sièges pilotes, deux strapontins derrière, les écrans.",
+        personnages: "Les pilotes endormis, Léa penchée sur un écran, Théo derrière elle, Delorme dans l'encadrement de la porte.",
+        lumiere: "Le vert et l'ambre des écrans, les voyants rouges « FIRE » figés.",
         plans: [
-          "Insert : l'image caméra, le mât éventré, les tôles ouvertes vers l'extérieur.",
-          "Plan sur Léa qui comprend.",
-          "Plan sur Théo qui comprend autre chose.",
-          "Plan sur Delorme à la porte, souriant, poli.",
+          "L'image de la caméra : le mât éventré, les tôles ouvertes vers l'extérieur.",
+          "Léa qui comprend.",
+          "Théo qui comprend autre chose.",
+          "Delorme à la porte, souriant, poli.",
         ],
       },
       choices: [
@@ -564,12 +565,12 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "Rangée 22, côté hublot.",
-        personnages: "Delorme debout dans l'allée, un vieil homme endormi dans les bras (75 ans, pull jacquard, lunettes sur le front). Puis le vieil homme au 22A, éveillé, paralysé. Théo et Léa à quelques rangs.",
-        lumiere: "Bleu, et l'orange du trou sur le visage du vieil homme.",
+        personnages: "Delorme debout dans l'allée, un vieil homme endormi dans les bras : 76 ans, pull jacquard, lunettes sur le front. Puis le vieil homme au 22A, éveillé, incapable de bouger. Théo et Léa à quelques rangs.",
+        lumiere: "Bleu, avec l'orange du trou sur le visage du vieil homme.",
         plans: [
-          "Plan sur Delorme qui dépose le vieil homme avec beaucoup de soin.",
-          "Gros plan : les yeux du vieil homme qui s'ouvrent, puis qui tournent vers le trou.",
-          "Plan sur Delorme qui expire, soulagé. Il ne doit pas avoir l'air méchant, plutôt celui de quelqu'un qui se sent mieux.",
+          "Delorme qui l'installe avec beaucoup de soin.",
+          "Gros plan sur les yeux du vieil homme qui s'ouvrent, puis qui glissent vers le trou.",
+          "Delorme qui souffle, soulagé. Pas l'air méchant : juste quelqu'un qui va mieux.",
         ],
       },
       choices: [
@@ -594,9 +595,12 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "Rangée 41.",
-        personnages: "Léa avec la mallette, Delorme à côté d'elle, une ceinture de sécurité de rechange à la main. Théo assis près d'Hugo endormi.",
+        personnages: "Léa avec la mallette, Delorme à côté d'elle, une ceinture de rechange à la main. Théo assis près d'Hugo endormi.",
         lumiere: "Bleu de nuit.",
-        plans: ["Plan sur les deux qui arrivent ensemble dans l'allée.", "Plan sur la ceinture dans la main de Delorme."],
+        plans: [
+          "Léa et Delorme qui arrivent ensemble dans l'allée.",
+          "La ceinture dans la main de Delorme.",
+        ],
       },
       choices: [
         { label: "Tout leur dire", to: 23 },
@@ -620,13 +624,13 @@ const vol0000: Episode = {
         { a: "Dans la poche intérieure de Delorme, à vingt centimètres des yeux de Théo : un badge plastifié. Le logo d'Aion." },
       ],
       drawing: {
-        decor: "L'allée, rangée 40.",
-        personnages: "Théo plaqué contre un dossier, Delorme derrière lui, Léa avec le câble dans les mains.",
-        lumiere: "Bleu de nuit, mouvements rapides.",
+        decor: "L'allée, à la rangée 40.",
+        personnages: "Théo plaqué contre un dossier, Delorme derrière lui, Léa le câble dans les mains.",
+        lumiere: "Bleu de nuit. Tout va vite.",
         plans: [
-          "Plan sur le câble tendu entre Léa et Théo.",
-          "Plan sur Delorme qui surgit.",
-          "Insert : le badge Aion qui dépasse de la poche intérieure.",
+          "Le câble tendu entre Léa et Théo.",
+          "Delorme qui surgit.",
+          "Le badge Aion qui dépasse de sa poche intérieure.",
         ],
       },
       choices: [
@@ -650,8 +654,12 @@ const vol0000: Episode = {
       drawing: {
         decor: "L'office arrière.",
         personnages: "Théo et Delorme qui se battent, la mallette entre eux.",
-        lumiere: "Chaleur de l'office, bleu de Kairos, rouge de l'alarme sur l'écran.",
-        plans: ["Plans courts, mains, chariots.", "Insert : la cartouche à moitié sortie.", "Gros plan sur Delorme : « Lâchez. »"],
+        lumiere: "La chaleur de l'office, le bleu de Kairos, et le rouge de l'alarme sur l'écran.",
+        plans: [
+          "Des plans courts : des mains, des chariots.",
+          "La cartouche à moitié sortie.",
+          "Gros plan sur Delorme : « Lâchez. »",
+        ],
       },
       choices: [
         { label: "Lâcher prise", to: 25 },
@@ -678,12 +686,12 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "L'office arrière.",
-        personnages: "Delorme adossé au plan de travail, la mallette fermée à côté de lui. Théo face à lui.",
-        lumiere: "Chaleur de l'office, très calme.",
+        personnages: "Delorme adossé au plan de travail, la mallette fermée à côté de lui. Théo en face.",
+        lumiere: "La chaleur de l'office. Tout est très calme.",
         plans: [
-          "Plan large, les deux face à face.",
-          "Plan serré sur Delorme pendant sa proposition, qui parle comme dans une réunion.",
-          "Plan sur Théo, sur « votre fille ».",
+          "Plan large, l'un en face de l'autre.",
+          "Plan serré sur Delorme qui fait sa proposition comme en réunion.",
+          "Théo, au moment de « votre fille ».",
         ],
       },
       choices: [
@@ -709,10 +717,13 @@ const vol0000: Episode = {
         { c: "Léa", t: "Ces choses-là ne doivent jamais s'allumer." },
       ],
       drawing: {
-        decor: "Le pied de l'escalier de l'équipage.",
+        decor: "Le bas de l'escalier de l'équipage.",
         personnages: "Léa assise sur une marche, Théo debout.",
-        lumiere: "Lumière blanche de l'avant, ombres dures.",
-        plans: ["Plan fixe sur les deux pendant le récit.", "Sur « C'est pire », plan serré sur Léa."],
+        lumiere: "La lumière blanche de l'avant, des ombres dures.",
+        plans: [
+          "Plan fixe sur les deux pendant qu'il raconte.",
+          "Sur « C'est pire », plan serré sur Léa.",
+        ],
       },
       choices: [
         { label: "Partir à deux chercher Delorme", to: 20 },
@@ -731,10 +742,12 @@ const vol0000: Episode = {
         { c: "Théo", d: "seul, à voix basse", t: "Il doit rester une demi-heure. Moins." },
       ],
       drawing: {
-        decor: "L'allée, de l'avant vers l'arrière.",
+        decor: "L'allée, vue de l'avant vers l'arrière.",
         personnages: "Théo seul.",
         lumiere: "Bleu de nuit.",
-        plans: ["Plan de dos : Théo face à l'allée, deux cents dormeurs."],
+        plans: [
+          "Théo de dos, face à l'allée et à ses deux cents dormeurs.",
+        ],
       },
       choices: [
         { label: "Chercher Delorme toi-même", to: 10 },
@@ -756,12 +769,12 @@ const vol0000: Episode = {
         { a: "Il part en courant vers le fond de l'avion. Vers la rangée 41, où dort Hugo." },
       ],
       drawing: {
-        decor: "Le cockpit ou l'allée, selon d'où l'on vient. Prévoir les deux décors.",
+        decor: "Le cockpit ou l'allée, selon d'où l'on arrive. Il faut les deux.",
         personnages: "Delorme, Théo, Léa.",
-        lumiere: "Selon le lieu.",
+        lumiere: "Celle du lieu.",
         plans: [
-          "Plan sur Delorme qui regarde ses mains.",
-          "Plan sur Delorme qui part en courant vers l'arrière, Théo qui se retourne trop tard.",
+          "Delorme qui regarde ses mains.",
+          "Delorme qui part en courant vers l'arrière. Théo se retourne trop tard.",
         ],
       },
       choices: [
@@ -786,7 +799,10 @@ const vol0000: Episode = {
         decor: "Le cockpit.",
         personnages: "Delorme qui soigne Léa, assise sur un strapontin. Théo, la mallette à ses pieds.",
         lumiere: "Vert et ambre.",
-        plans: ["Plan sur les mains de Delorme, gestes de vrai médecin.", "Plan sur son regard qui glisse vers la mallette."],
+        plans: [
+          "Les mains de Delorme : de vrais gestes de médecin.",
+          "Son regard qui glisse vers la mallette.",
+        ],
       },
       choices: [
         { label: "Lui montrer la mallette", to: 25 },
@@ -808,9 +824,13 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "Rangée 22.",
-        personnages: "Le vieil homme éveillé au 22A, paralysé. Théo penché sur lui.",
-        lumiere: "Orange du trou sur le visage du vieil homme.",
-        plans: ["Plan de l'allée en enfilade, tous les yeux fermés.", "Gros plan sur les yeux ouverts du vieil homme.", "Plan sur Théo qui comprend."],
+        personnages: "Le vieil homme au 22A, éveillé, incapable de bouger. Théo penché sur lui.",
+        lumiere: "L'orange du trou sur le visage du vieil homme.",
+        plans: [
+          "L'allée en enfilade : tous les yeux sont fermés.",
+          "Gros plan sur les yeux ouverts du vieil homme.",
+          "Théo qui comprend.",
+        ],
       },
       choices: [
         { label: "Remettre le vieil homme à l'abri et trouver Léa", to: 27 },
@@ -832,10 +852,14 @@ const vol0000: Episode = {
         { a: "Delorme ne répond pas. Il arrache la mallette des mains de Léa et part en courant vers le fond de l'avion." },
       ],
       drawing: {
-        decor: "Rangée 41 ou l'allée.",
+        decor: "Rangée 41, ou l'allée.",
         personnages: "Théo, Léa, Delorme.",
         lumiere: "Bleu de nuit.",
-        plans: ["Plan sur Léa qui regarde Delorme.", "Plan sur Delorme qui ne répond pas.", "Delorme qui arrache la mallette et s'enfuit."],
+        plans: [
+          "Léa qui regarde Delorme.",
+          "Delorme qui ne répond pas.",
+          "Delorme qui arrache la mallette et s'enfuit.",
+        ],
       },
       choices: [
         { label: "Le poursuivre", to: 26 },
@@ -857,12 +881,12 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "Rangée 40.",
-        personnages: "Théo attaché au 40C, poignets liés à l'accoudoir. Léa debout. Delorme qui s'éloigne avec la mallette.",
+        personnages: "Théo attaché au 40C, les poignets liés à l'accoudoir. Léa debout. Delorme qui s'éloigne avec la mallette.",
         lumiere: "Bleu de nuit.",
         plans: [
-          "Plan sur les poignets attachés.",
-          "Plan de dos sur Delorme qui s'éloigne, la lumière bleue de la mallette qui balance.",
-          "Plan sur Léa, bras croisés.",
+          "Les poignets attachés.",
+          "Delorme de dos qui s'éloigne, la lueur bleue de la mallette qui se balance.",
+          "Léa, les bras croisés.",
         ],
       },
       choices: [
@@ -883,9 +907,11 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "L'allée, vers l'avant.",
-        personnages: "Théo seul, Delorme au loin avec la mallette.",
+        personnages: "Théo seul. Delorme au loin, avec la mallette.",
         lumiere: "Bleu de nuit.",
-        plans: ["Plan subjectif : la lueur bleue qui disparaît dans la trappe au sol."],
+        plans: [
+          "Ce que voit Théo : la lueur bleue qui disparaît par la trappe du sol.",
+        ],
       },
       choices: [
         { label: "Le poursuivre", to: 26 },
@@ -912,13 +938,13 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "Rangée 22, côté hublot.",
-        personnages: "Delorme qui installe Hugo au 22A. Hugo éveillé, paralysé. Théo dans l'allée.",
-        lumiere: "Orange du trou, plus fort qu'avant : il reste peu de temps.",
+        personnages: "Delorme qui installe Hugo au 22A. Hugo éveillé, incapable de bouger. Théo dans l'allée.",
+        lumiere: "L'orange du trou, plus fort qu'avant : il ne reste plus beaucoup de temps.",
         plans: [
-          "Plan sur Delorme qui assoit Hugo avec la même douceur qu'il avait pour le vieil homme.",
+          "Delorme qui assoit Hugo avec la même douceur que pour le vieil homme.",
           "Gros plan sur les yeux d'Hugo qui s'ouvrent.",
-          "Plan sur Théo.",
-          "Insert de rappel au 24A : l'éclat touche presque l'appui-tête vide.",
+          "Théo.",
+          "Retour au 24A : l'éclat touche presque l'appui-tête vide.",
         ],
       },
       choices: [
@@ -945,7 +971,11 @@ const vol0000: Episode = {
         decor: "Le cockpit.",
         personnages: "Les pilotes endormis. Léa debout derrière eux, une main sur chaque dossier. Théo à la porte.",
         lumiere: "Vert et ambre.",
-        plans: ["Plan de dos sur Léa.", "Champ-contrechamp serré.", "Sur « Toi aussi », les deux visages dans le même cadre, yeux grands ouverts."],
+        plans: [
+          "Léa, de dos.",
+          "Champ-contrechamp serré.",
+          "Sur « Toi aussi », leurs deux visages dans le même cadre, les yeux grands ouverts.",
+        ],
       },
       choices: [
         { label: "« Assieds-toi. Tant que tu restes debout, tu vas mourir. »", to: 33 },
@@ -965,7 +995,10 @@ const vol0000: Episode = {
         decor: "Rangée 40.",
         personnages: "Théo qui se libère, Léa qui s'avance.",
         lumiere: "Bleu de nuit.",
-        plans: ["Gros plan sur le poignet qui glisse hors de la sangle.", "Plan sur Théo qui se lève."],
+        plans: [
+          "Gros plan sur le poignet qui glisse hors de la sangle.",
+          "Théo qui se lève.",
+        ],
       },
       choices: [
         { label: "Aller vers Hugo", to: 26 },
@@ -987,7 +1020,9 @@ const vol0000: Episode = {
         decor: "Rangée 40.",
         personnages: "Théo attaché, Léa debout.",
         lumiere: "Bleu de nuit.",
-        plans: ["Plan serré alterné sur les deux visages."],
+        plans: [
+          "Leurs deux visages en plans serrés, l'un après l'autre.",
+        ],
       },
       choices: [
         { label: "Lui parler du protocole de Kairos", to: 30 },
@@ -1008,9 +1043,13 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "Rangée 40, puis l'allée vers l'avant.",
-        personnages: "Théo attaché, Léa qui le détache, puis les deux qui remontent l'allée.",
+        personnages: "Théo attaché, Léa qui le détache, puis tous les deux qui remontent l'allée.",
         lumiere: "Bleu de nuit.",
-        plans: ["Plan sur Léa qui regarde les dormeurs pendant qu'il parle.", "Gros plan sur la sangle qu'elle défait.", "Plan de dos : les deux dans l'allée, vers l'avant."],
+        plans: [
+          "Léa qui regarde les dormeurs pendant qu'il parle.",
+          "Gros plan sur la sangle qu'elle défait.",
+          "Les deux de dos dans l'allée, vers l'avant.",
+        ],
       },
       choices: [],
       goto: 27,
@@ -1033,8 +1072,12 @@ const vol0000: Episode = {
       drawing: {
         decor: "Rangée 22.",
         personnages: "Delorme qui installe le vieil homme. Théo, le module dans la main.",
-        lumiere: "Orange du trou.",
-        plans: ["Insert : le module noir dans la paume de Théo.", "Plan sur le vieil homme qui ouvre les yeux et regarde Théo, sans rien pouvoir dire.", "Plan sur Delorme qui bâille."],
+        lumiere: "L'orange du trou.",
+        plans: [
+          "Le module noir dans la paume de Théo.",
+          "Le vieil homme qui ouvre les yeux et regarde Théo, sans pouvoir rien dire.",
+          "Delorme qui bâille.",
+        ],
       },
       choices: [
         { label: "Remettre le vieil homme à sa place", to: 32 },
@@ -1056,9 +1099,13 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "Rangée 22.",
-        personnages: "Delorme au 22A, éveillé. Théo qui emporte l'enfant ou le vieil homme endormi.",
-        lumiere: "Orange du trou sur Delorme.",
-        plans: ["Plan sur Delorme qui arrête de se débattre.", "Gros plan sur lui pour sa dernière réplique.", "Plan de dos sur Théo qui s'éloigne dans l'allée."],
+        personnages: "Delorme au 22A, éveillé. Théo qui emporte l'enfant, ou le vieil homme endormi.",
+        lumiere: "L'orange du trou sur Delorme.",
+        plans: [
+          "Delorme qui arrête de se débattre.",
+          "Gros plan sur lui pour sa dernière réplique.",
+          "Théo de dos qui s'éloigne dans l'allée.",
+        ],
       },
       choices: [
         { label: "Courir au cockpit", to: 33 },
@@ -1086,13 +1133,13 @@ const vol0000: Episode = {
       drawing: {
         decor: "Le cockpit, puis l'avion posé à Shannon.",
         personnages: "Léa et Théo sur les strapontins. Delorme seul au 22A.",
-        lumiere: "Vert et ambre, puis noir, puis gyrophares sur le tarmac.",
+        lumiere: "Vert et ambre, puis le noir, puis les gyrophares sur le tarmac.",
         plans: [
-          "Gros plan : la boucle de Léa, ses paupières.",
+          "Gros plan sur la boucle de Léa, puis ses paupières.",
           "Gros plan sur Théo qui se laisse aller.",
-          "Plan fixe sur Delorme, éveillé, seul dans une rangée de dormeurs.",
+          "Delorme, seul éveillé dans une rangée de dormeurs. Plan fixe.",
           "Noir. Le son revient, énorme.",
-          "Plan large : l'avion sur le tarmac de nuit, pompiers, toboggans.",
+          "Plan large : l'avion sur le tarmac, la nuit, les pompiers, les toboggans.",
         ],
       },
       choices: [],
@@ -1110,10 +1157,13 @@ const vol0000: Episode = {
         { c: "Delorme", d: "un rire bref", t: "C'est ce que je pensais." },
       ],
       drawing: {
-        decor: "La soute : valises suspendues à quelques centimètres du sol, caisses, filets.",
+        decor: "La soute : des valises qui flottent à quelques centimètres du sol, des caisses, des filets.",
         personnages: "Delorme assis par terre, la mallette ouverte. Théo en haut de l'échelle.",
-        lumiere: "Seule lumière : le bleu de Kairos.",
-        plans: ["Plan d'ensemble de la soute éclairée par Kairos seul.", "Plan sur Delorme, épuisé, pour la première fois."],
+        lumiere: "Aucune autre lumière que le bleu de Kairos.",
+        plans: [
+          "Plan d'ensemble de la soute, éclairée seulement par Kairos.",
+          "Delorme, épuisé pour la première fois.",
+        ],
       },
       choices: [
         { label: "Le laisser là et remonter mettre les gens à l'abri", to: 27 },
@@ -1135,8 +1185,12 @@ const vol0000: Episode = {
       drawing: {
         decor: "Rangée 41, puis le tarmac de Shannon.",
         personnages: "Théo attaché à côté d'Hugo.",
-        lumiere: "Bleu, noir, gyrophares.",
-        plans: ["Gros plan sur la boucle de ceinture.", "Noir, le son revient.", "Plan large du tarmac."],
+        lumiere: "Bleu, puis le noir, puis les gyrophares.",
+        plans: [
+          "Gros plan sur la boucle de ceinture.",
+          "Noir. Le son revient.",
+          "Plan large sur le tarmac.",
+        ],
       },
       choices: [],
       goto: 36,
@@ -1162,9 +1216,13 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "Le trottoir devant un hôtel d'aéroport, la nuit, sous la pluie.",
-        personnages: "Irène Vasseur, la cinquantaine, manteau long, parapluie, très calme. Théo, les mains dans les poches, l'une serrée sur le module.",
-        lumiere: "Lumière de lampadaire orangée, enseigne de l'hôtel.",
-        plans: ["Plan large : Vasseur qui attend sous son parapluie.", "Gros plan sur la main de Théo dans sa poche.", "Champ-contrechamp pendant l'offre."],
+        personnages: "Irène Vasseur : la cinquantaine, un long manteau, un parapluie, parfaitement calme. Théo, les mains dans les poches, l'une serrée sur le module.",
+        lumiere: "L'orange des lampadaires et l'enseigne de l'hôtel.",
+        plans: [
+          "Plan large : Vasseur qui attend sous son parapluie.",
+          "Gros plan sur la main de Théo dans sa poche.",
+          "Champ-contrechamp pendant qu'elle fait son offre.",
+        ],
       },
       choices: [
         { label: "Remettre le module aux enquêteurs", to: 37 },
@@ -1190,12 +1248,12 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "Un bureau d'enquêteur, puis un parloir, puis une salle d'attente.",
-        personnages: "Théo, l'enquêteur, Jade (10 ans, cheveux longs, appareil dentaire) et sa mère.",
-        lumiere: "Lumière de jour grise, néons. La publicité est la seule image très colorée.",
+        personnages: "Théo, l'enquêteur, Jade et sa mère. Jade a 10 ans, des cheveux longs, un appareil dentaire.",
+        lumiere: "Un jour gris, des néons. Seule la publicité est vraiment colorée.",
         plans: [
-          "Insert : le module posé sur le bureau.",
+          "Le module posé sur le bureau.",
           "Jade derrière la vitre du parloir, qui écoute.",
-          "La publicité Kairos sur un écran de salle d'attente : couleurs chaudes, famille endormie, avion au soleil couchant.",
+          "La publicité Kairos sur l'écran de la salle d'attente : des couleurs chaudes, une famille qui dort, un avion au soleil couchant.",
         ],
       },
       choices: [],
@@ -1222,9 +1280,9 @@ const vol0000: Episode = {
       drawing: {
         decor: "Le trottoir de l'hôtel, puis un salon à Montréal à Noël, puis une salle d'attente.",
         personnages: "Théo, Vasseur, Jade.",
-        lumiere: "Pluie orangée, puis lumières de Noël, puis néons.",
+        lumiere: "Une pluie orangée, puis les lumières de Noël, puis les néons.",
         plans: [
-          "Gros plan : la main de Vasseur qui range le module sans le regarder.",
+          "Gros plan sur la main de Vasseur qui range le module sans même le regarder.",
           "Jade qui enfile la veste trop grande.",
           "Théo dans la salle d'attente, tête baissée, la publicité au-dessus de lui.",
         ],
@@ -1249,11 +1307,11 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "Rangée 22, puis la chambre de Jade à Montréal.",
-        personnages: "Théo assis au 22A contre le trou. Hugo endormi dans l'allée. Delorme qui s'éloigne. Puis Jade seule.",
-        lumiere: "Orange du trou sur le visage de Théo. Puis lumière de fin d'après-midi.",
+        personnages: "Théo assis au 22A, contre le trou. Hugo endormi dans l'allée. Delorme qui s'éloigne. Puis Jade, seule.",
+        lumiere: "L'orange du trou sur le visage de Théo, puis une lumière de fin d'après-midi.",
         plans: [
-          "Plan sur Théo, le téléphone devant lui, l'éclat et le trou derrière sa tête.",
-          "On ne voit jamais l'impact : coupe au noir.",
+          "Théo, le téléphone devant lui, l'éclat et le trou derrière sa tête.",
+          "On ne voit pas l'impact : on coupe au noir.",
           "Jade sur son lit, le téléphone de sa mère à l'oreille.",
         ],
       },
@@ -1277,11 +1335,11 @@ const vol0000: Episode = {
         { a: "Le bourdonnement s'arrête net." },
       ],
       drawing: {
-        decor: "Selon d'où l'on vient : l'office, l'allée ou la soute.",
-        personnages: "Les personnages présents à ce moment-là.",
-        lumiere: "Le bleu de Kairos qui s'éteint, puis noir.",
+        decor: "L'office, l'allée ou la soute, selon d'où l'on arrive.",
+        personnages: "Ceux qui sont là à ce moment-là.",
+        lumiere: "Le bleu de Kairos qui s'éteint, puis le noir.",
         plans: [
-          "Gros plan : l'anneau bleu de Kairos qui s'éteint.",
+          "Gros plan sur l'anneau bleu de Kairos qui s'éteint.",
           "Une seule image du temps qui repart : l'arc d'eau du verre qui retombe d'un coup.",
           "Noir, puis la publicité.",
         ],
@@ -1307,9 +1365,13 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "Rangée 40.",
-        personnages: "Théo attaché, seul, éveillé au milieu des dormeurs.",
-        lumiere: "Bleu de nuit qui s'assombrit.",
-        plans: ["Plan large : Théo seul les yeux ouverts dans une rangée où tout le monde dort.", "Gros plan sur ses poignets attachés.", "La publicité."],
+        personnages: "Théo attaché, seul éveillé au milieu des dormeurs.",
+        lumiere: "Un bleu de nuit de plus en plus sombre.",
+        plans: [
+          "Plan large : Théo, les yeux ouverts, dans une rangée où tout le monde dort.",
+          "Gros plan sur ses poignets attachés.",
+          "La publicité.",
+        ],
       },
       choices: [],
       ending: {
@@ -1332,9 +1394,13 @@ const vol0000: Episode = {
       ],
       drawing: {
         decor: "Rangée 22, puis l'appartement de Théo.",
-        personnages: "Le vieil homme éveillé au 22A. Delorme endormi plus loin. Théo qui détourne la tête.",
-        lumiere: "Orange du trou, puis la lumière froide d'un appartement vide.",
-        plans: ["Plan sur le regard du vieil homme qui suit Théo.", "Plan sur le tiroir qui se referme sur le module.", "La publicité."],
+        personnages: "Le vieil homme éveillé au 22A, Delorme endormi plus loin, Théo qui détourne la tête.",
+        lumiere: "L'orange du trou, puis la lumière froide d'un appartement vide.",
+        plans: [
+          "Le regard du vieil homme qui suit Théo.",
+          "Le tiroir qui se referme sur le module.",
+          "La publicité.",
+        ],
       },
       choices: [],
       ending: {

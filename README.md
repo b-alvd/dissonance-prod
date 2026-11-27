@@ -14,7 +14,7 @@ npm run build    # vérifie les types et génère le site
 
 - `/` : écran titre plein écran, avec les épisodes de la saison et la fenêtre « Le format ».
 - `/episode/<slug>` : vue d'ensemble (chiffres, conformité au format, fins, structure).
-- `/episode/<slug>/resume`, `/personnages`, `/direction` : résumé et univers, personnages, direction artistique.
+- `/episode/<slug>/resume`, `/personnages`, `/direction` : résumé, personnages, direction artistique.
 - `/episode/<slug>/jouer` : simuler l'épisode (`?depuis=12` pour commencer à une scène).
 - `/episode/<slug>/arbre` : l'arbre à choix interactif (`?chemin=1-2-4-7` surligne un parcours, `?scene=20` sélectionne une scène).
 - `/episode/<slug>/scenes` et `/scenes/<n>` : la liste des scènes et chaque scène en entier.
