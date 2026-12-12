@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import EpisodeTabs from "@/components/EpisodeTabs";
 import { EPISODES, getEpisode } from "@/data/series";
 
 export function generateStaticParams() {
@@ -6,6 +7,12 @@ export function generateStaticParams() {
 }
 
 export default async function EpisodeLayout({ children, params }: { children: React.ReactNode; params: Promise<{ slug: string }> }) {
-  if (!getEpisode((await params).slug)) notFound();
-  return <div className="page">{children}</div>;
+  const { slug } = await params;
+  if (!getEpisode(slug)) notFound();
+  return (
+    <>
+      <EpisodeTabs slug={slug} />
+      <div className="page">{children}</div>
+    </>
+  );
 }

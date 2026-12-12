@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Chevron from "./Chevron";
 import SceneView from "./SceneView";
 import { ambiance, ambianceBackground } from "@/lib/ambiance";
 import { Hum } from "@/lib/hum";
@@ -88,7 +89,7 @@ export default function Player({ ep, from, minChoices, maxChoices, facts }: Prop
       <div className="amb" aria-hidden><i style={{ background: ambianceBackground(colors) }} /></div>
 
       <div className="pl-bar">
-        <Link href={base} className="btn btn-ghost btn-sm">← {ep.title}</Link>
+        <Link href={base} className="btn btn-ghost btn-sm" style={{ gap: 4, paddingLeft: 6 }}><Chevron />{ep.title}</Link>
         {started && (
           <div className="mid">
             <span>Scène {current.id}</span>
@@ -160,8 +161,8 @@ export default function Player({ ep, from, minChoices, maxChoices, facts }: Prop
                 <p className="stats-line">
                   {decisions} choix, {steps.length} scènes.{" "}
                   {startId === ep.start && (inFormat
-                    ? <span className="muted">Dans le format.</span>
-                    : <span className="red">Hors format ({minChoices} à {maxChoices} choix).</span>)}
+                    ? <span className="muted">Dans la fourchette.</span>
+                    : <span className="muted">Hors fourchette ({minChoices} à {maxChoices} choix).</span>)}
                 </p>
                 <div className="btns">
                   <button className="btn btn-red" onClick={restart}>Recommencer</button>

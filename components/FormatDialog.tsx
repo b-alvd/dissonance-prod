@@ -3,11 +3,14 @@
 import { useRef } from "react";
 import { SERIES } from "@/data/format";
 
+/** Le bouton « Format de la série » de la barre du haut, et la fenêtre qui s'ouvre. */
 export default function FormatDialog() {
   const ref = useRef<HTMLDialogElement>(null);
   return (
     <>
-      <button className="nav-item" onClick={() => ref.current?.showModal()}>Format de la série</button>
+      <button className="btn-format" onClick={() => ref.current?.showModal()}>
+        Format<span className="hide-sm"> de la série</span>
+      </button>
       <dialog ref={ref} className="dialog" onClick={(e) => { if (e.target === ref.current) ref.current?.close(); }}>
         <div className="panel-head">
           <span className="h2">Format de la série</span>

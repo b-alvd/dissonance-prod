@@ -122,7 +122,7 @@ export default function ChoiceTree({
       const touchSel = selected != null && (s.id === selected || t.to === selected);
       const inCone = !cone || (cone.has(s.id) && cone.has(t.to));
       const dim = (path.length > 0 && !onPath) || !inCone;
-      const color = onPath ? "#c0242d" : touchSel ? "#ece9e2" : "#4a4a4a";
+      const color = onPath ? "#e50914" : touchSel ? "#ffffff" : "#4a4a4a";
       return {
         id: key + t.label,
         source: String(s.id),
@@ -168,9 +168,9 @@ export default function ChoiceTree({
           proOptions={{ hideAttribution: true }}
           colorMode="dark"
         >
-          <Background color="#161618" gap={24} size={1} />
+          <Background color="#1a1a1a" gap={24} size={1} />
           <Controls showInteractive={false} position="bottom-left" />
-          <MiniMap pannable zoomable nodeColor={(n) => ((n.data as SceneNodeData).scene.ending ? "#8b1219" : "#2c2c2e")} maskColor="rgba(0,0,0,.65)" />
+          <MiniMap pannable zoomable nodeColor={(n) => ((n.data as SceneNodeData).scene.ending ? "#e50914" : "#2c2c2c")} maskColor="rgba(0,0,0,.65)" />
         </ReactFlow>
       </div>
 

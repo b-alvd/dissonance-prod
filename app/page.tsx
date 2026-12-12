@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <div className="home">
       <section className="panel home-hero">
-        <Image src="/logo-titre.png" alt="Dissonance" width={2400} height={800} priority />
+        <Image src="/logo-v3.png" alt="Dissonance" width={1800} height={741} priority />
         <p className="tag-line">« {SERIES.tagline} »</p>
       </section>
 
@@ -31,7 +31,7 @@ export default function Home() {
             }
             const a = analyze(ep);
             const base = `/episode/${ep.slug}`;
-            const ok = a.outOfFormat === 0;
+            const ok = a.inFormat;
             return (
               <article key={slot.number} className="panel epc epc-live">
                 <div className="epc-top">
@@ -64,9 +64,6 @@ export default function Home() {
         </div>
       </section>
 
-      <ul className="home-rules">
-        {SERIES.short.map((r) => <li key={r}>{r}</li>)}
-      </ul>
     </div>
   );
 }

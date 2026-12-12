@@ -12,12 +12,12 @@ export default function PageHeader({
   lead?: string;
   actions?: React.ReactNode;
 }) {
-  const num = String(ep.number).padStart(2, "0");
+  const where = `Saison ${ep.season}, épisode ${ep.number}`;
   return (
     <header className="page-head">
       <div>
         <div className="crumb">
-          Saison {ep.season} · {title ? <Link href={`/episode/${ep.slug}`}>{num} {ep.title}</Link> : `Épisode ${num}`}
+          {title ? <><Link href={`/episode/${ep.slug}`}>{ep.title}</Link><i /> {where}</> : where}
         </div>
         <h1 className="h1">{title ?? ep.title}</h1>
         {lead && <p className="lead">{lead}</p>}

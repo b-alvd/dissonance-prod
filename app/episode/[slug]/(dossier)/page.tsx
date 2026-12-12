@@ -15,32 +15,34 @@ export default async function Overview({ params }: { params: Promise<{ slug: str
   const a = analyze(ep);
   const base = `/episode/${ep.slug}`;
   const scene = (id: number) => ep.scenes.find((s) => s.id === id)!;
-  const ok = a.outOfFormat === 0;
+  const ok = a.inFormat;
   const histKeys = Object.keys(a.histogram).map(Number).sort((x, y) => x - y);
   const histMax = Math.max(...Object.values(a.histogram));
   const pct = (n: number) => fmt((n / a.pathCount) * 100);
+  // Parts des fins au dixième, ajustées pour que le total fasse bien 100 % (méthode du plus fort reste).
+  const endShares = (() => {
+    const raw = a.endings.map((e) => (e.paths / a.pathCount) * 1000);
+    const out = raw.map(Math.floor);
+    let left = 1000 - out.reduce((x, y) => x + y, 0);
+    // Deux fins qui ont autant de parcours gardent le même chiffre : on arrondit leur groupe ensemble ou pas du tout.
+    const groups = new Map<number, number[]>();
+    raw.forEach((r, i) => groups.set(r, [...(groups.get(r) ?? []), i]));
+    [...groups].sort((x, y) => (y[0] % 1) - (x[0] % 1)).forEach(([, idx]) => { if (idx.length <= left) { idx.forEach((i) => out[i]++); left -= idx.length; } });
+    return out.map((v) => fmt(v / 10, 1));
+  })();
   const maxEnd = Math.max(...a.endings.map((e) => e.paths));
 
   return (
     <>
-      <PageHeader
-        ep={ep}
-        lead={ep.logline}
-        actions={
-          <>
-            <Link href={`${base}/jouer`} className="btn btn-red">Jouer l&apos;épisode</Link>
-            <Link href={`${base}/arbre`} className="btn">Arbre à choix</Link>
-          </>
-        }
-      />
+      <PageHeader ep={ep} lead={ep.logline} />
 
       <div className="grid g-12">
         <section className="panel span-12 stats">
           <div className="stat"><b>{a.sceneCount}</b><span>scènes</span></div>
           <div className="stat"><b>{a.endingCount}</b><span>fins</span></div>
           <div className="stat"><b>{fmt(a.pathCount)}</b><span>parcours possibles</span></div>
-          <div className={`stat${ok ? "" : " warn"}`}><b>{a.minChoices} à {a.maxChoices}</b><span>choix par parcours</span></div>
-          <div className="stat"><b>{fmt(a.avgChoices, 1)}</b><span>choix en moyenne</span></div>
+          <div className="stat"><b>{a.minChoices} à {a.maxChoices}</b><span>choix par parcours</span></div>
+          <div className={`stat${ok ? "" : " warn"}`}><b>{fmt(a.avgChoices)}</b><span>choix en moyenne</span></div>
         </section>
 
         <section className="panel span-5">
@@ -50,11 +52,8 @@ export default async function Overview({ params }: { params: Promise<{ slug: str
           </div>
           <div className="panel-body">
             <p style={{ margin: "0 0 18px", color: "var(--ink-2)" }}>
-              {ok
-                ? `Tous les parcours font entre ${FORMAT.minChoices} et ${FORMAT.maxChoices} choix.`
-                : <>
-                    <b style={{ color: "var(--ink)" }}>{a.outOfFormat} parcours sur {fmt(a.pathCount)}</b> ({pct(a.outOfFormat)} %) sortent de la fourchette de {FORMAT.minChoices} à {FORMAT.maxChoices} choix : {a.belowFormat} en ont moins, {a.aboveFormat} en ont plus.
-                  </>}
+              <b style={{ color: "var(--ink)" }}>{fmt(a.avgChoices)} choix en moyenne</b> par parcours, pour une fourchette de {FORMAT.minChoices} à {FORMAT.maxChoices}.
+              {a.outOfFormat > 0 && <> {a.outOfFormat} parcours sur {fmt(a.pathCount)} ({pct(a.outOfFormat)} %) en sortent : {a.belowFormat} en dessous, {a.aboveFormat} au-dessus.</>}
             </p>
             <div className="hist">
               {histKeys.map((k) => (
@@ -76,7 +75,7 @@ export default async function Overview({ params }: { params: Promise<{ slug: str
             <span className="small muted">part des parcours</span>
           </div>
           <div className="rows">
-            {a.endings.map((e) => {
+            {a.endings.map((e, i) => {
               const s = scene(e.id);
               return (
                 <Link key={e.id} href={`${base}/scenes/${e.id}`} className="row end-row">
@@ -86,7 +85,7 @@ export default async function Overview({ params }: { params: Promise<{ slug: str
                     <span className="muted" style={{ display: "block", fontSize: 13.5 }}>{s.ending?.summary}</span>
                   </span>
                   <span style={{ display: "grid", gap: 4 }}>
-                    <span className="small" style={{ fontVariantNumeric: "tabular-nums" }}>{fmt(e.paths)} <span className="dim">· {pct(e.paths)} %</span></span>
+                    <span className="small" style={{ fontVariantNumeric: "tabular-nums" }}>{fmt(e.paths)} <span className="dim">· {endShares[i]} %</span></span>
                     <span className="meter"><i style={{ width: `${(e.paths / maxEnd) * 100}%` }} /></span>
                   </span>
                   <span className="small muted range" style={{ textAlign: "right" }}>{e.minChoices} à {e.maxChoices}</span>

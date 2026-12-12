@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Chevron from "@/components/Chevron";
 import PageHeader from "@/components/PageHeader";
 import SceneView from "@/components/SceneView";
 import { EPISODES, getEpisode } from "@/data/series";
@@ -55,8 +56,8 @@ export default async function ScenePage({ params }: P) {
           )}
 
           <nav className="reader-nav">
-            {prev ? <Link className="btn btn-ghost" href={`${base}/scenes/${prev.id}`}>← {prev.id}. {prev.title}</Link> : <span />}
-            {next ? <Link className="btn btn-ghost" href={`${base}/scenes/${next.id}`}>{next.id}. {next.title} →</Link> : <span />}
+            {prev ? <Link className="btn btn-ghost" href={`${base}/scenes/${prev.id}`}><Chevron />{prev.id}. {prev.title}</Link> : <span />}
+            {next ? <Link className="btn btn-ghost" href={`${base}/scenes/${next.id}`}>{next.id}. {next.title}<Chevron dir="right" /></Link> : <span />}
           </nav>
         </div>
 

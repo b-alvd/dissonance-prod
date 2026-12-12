@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, Jost, Source_Serif_4 } from "next/font/google";
-import AppShell, { type NavSeason } from "@/components/AppShell";
-import { SEASONS, getEpisode } from "@/data/series";
+import { Montserrat, Source_Serif_4 } from "next/font/google";
+import AppShell, { type NavEpisode } from "@/components/AppShell";
+import { EPISODES } from "@/data/series";
 import "./globals.css";
 
-const ui = Inter({ subsets: ["latin"], variable: "--font-ui" });
-const display = Jost({ subsets: ["latin"], variable: "--font-display", weight: ["200", "300", "400"] });
+// Style ZorAnim : Montserrat partout, sauf le texte de l'épisode.
+const ui = Montserrat({ subsets: ["latin"], variable: "--font-ui" });
+const display = Montserrat({ subsets: ["latin"], variable: "--font-display" });
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif", style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
@@ -15,19 +16,12 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const nav: NavSeason[] = SEASONS.map((s) => ({
-    number: s.number,
-    slots: s.slots.map((slot) => ({
-      number: slot.number,
-      slug: slot.slug,
-      title: slot.slug ? getEpisode(slot.slug)?.title ?? slot.title : slot.title,
-    })),
-  }));
+  const episodes: NavEpisode[] = EPISODES.map((e) => ({ slug: e.slug, title: e.title }));
 
   return (
     <html lang="fr" className={`${ui.variable} ${display.variable} ${serif.variable}`}>
       <body>
-        <AppShell nav={nav}>{children}</AppShell>
+        <AppShell episodes={episodes}>{children}</AppShell>
       </body>
     </html>
   );

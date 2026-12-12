@@ -31,6 +31,8 @@ export interface Analysis {
   /** Nombre de chemins hors de la fourchette du format. */
   outOfFormat: number;
   belowFormat: number;
+  /** Le format se juge sur la moyenne : quelques parcours hors fourchette sont acceptés. */
+  inFormat: boolean;
   aboveFormat: number;
   sceneCount: number;
   endingCount: number;
@@ -119,8 +121,9 @@ export function analyze(ep: Episode): Analysis {
     avgChoices: pathCount ? total / pathCount : 0,
     outOfFormat,
     belowFormat: below,
+    inFormat: pathCount > 0 && total / pathCount >= FORMAT.minChoices && total / pathCount <= FORMAT.maxChoices,
     aboveFormat: above,
-    sceneCount: ep.scenes.length - endingScenes.length,
+    sceneCount: ep.scenes.length,
     endingCount: endingScenes.length,
     decisionScenes: ep.scenes.filter(isDecision).length,
     choiceCount: ep.scenes.reduce((n, s) => n + s.choices.length, 0),
@@ -137,7 +140,7 @@ export function analyze(ep: Episode): Analysis {
 }
 
 /** Couleur d'accent par acte (indices dans l'ordre de Episode.acts). */
-export const ACT_TONES = ["#ece9e2", "#8e97a8", "#b3202a", "#6f6a63", "#8b1219"];
+export const ACT_TONES = ["#ffffff", "#8e97a8", "#e50914", "#666666", "#ff1a25"];
 
 export function actTone(ep: Episode, actId: string): string {
   const i = ep.acts.findIndex((a) => a.id === actId);
