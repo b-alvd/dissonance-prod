@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Arrow from "@/components/Arrow";
 import Chevron from "@/components/Chevron";
 import PageHeader from "@/components/PageHeader";
 import SceneView from "@/components/SceneView";
@@ -50,7 +51,7 @@ export default async function ScenePage({ params }: P) {
           {scene.goto != null && (
             <div className="opts">
               <Link className="opt" href={`${base}/scenes/${scene.goto}`}>
-                <span className="i">→</span><span>Rendez-vous au {scene.goto}</span><span className="to">{title(scene.goto)}</span>
+                <span className="i"><Arrow size={14} /></span><span>Rendez-vous au {scene.goto}</span><span className="to">{title(scene.goto)}</span>
               </Link>
             </div>
           )}

@@ -17,6 +17,7 @@ import {
   type NodeProps,
 } from "@xyflow/react";
 import type { Episode, Scene } from "@/lib/types";
+import Arrow from "./Arrow";
 
 const W = 172;
 const H = 52;
@@ -179,7 +180,7 @@ export default function ChoiceTree({
           <div className="panel-path">
             <span className="label red">Parcours affiché</span>
             <p>{path.length} scènes, {pathDecisions} choix</p>
-            <p className="muted" style={{ fontSize: 12.5 }}>{path.join(" → ")}</p>
+            <p className="muted" style={{ fontSize: 12.5 }}>{path.map((id, i) => <span key={i} className="path-step">{i > 0 && <Arrow size={10} />}{id}</span>)}</p>
             <button className="btn btn-sm" onClick={() => setPath([])}>Effacer</button>
           </div>
         )}

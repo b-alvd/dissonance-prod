@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Arrow from "@/components/Arrow";
 import PageHeader from "@/components/PageHeader";
 import { FORMAT, getEpisode } from "@/data/series";
 import { actTone, analyze, fmt, isDecision, targets } from "@/lib/graph";
@@ -116,7 +117,7 @@ export default async function Overview({ params }: { params: Promise<{ slug: str
                         <Link href={`${base}/scenes/${s.id}`}>
                           <span className="n">{s.id}</span>
                           <span>{s.title}</span>
-                          <span className="t">{s.ending ? "fin" : isDecision(s) ? `${s.choices.length} choix` : `→ ${targets(s)[0]}`}</span>
+                          <span className="t">{s.ending ? "fin" : isDecision(s) ? `${s.choices.length} choix` : <><Arrow size={11} /> {targets(s)[0]}</>}</span>
                         </Link>
                       </li>
                     ))}

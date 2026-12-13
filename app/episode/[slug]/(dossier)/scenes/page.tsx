@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Arrow from "@/components/Arrow";
 import PageHeader from "@/components/PageHeader";
 import { getEpisode } from "@/data/series";
 import { actTone, analyze, fmt, isDecision } from "@/lib/graph";
@@ -30,7 +31,7 @@ export default async function Scenes({ params }: { params: Promise<{ slug: strin
             {ep.scenes.map((s) => {
               const act = ep.acts.find((x) => x.id === s.act);
               return (
-                <tr key={s.id}>
+                <tr key={s.id} className="row-link">
                   <td className="num">{s.id}</td>
                   <td><Link className="link" href={`${base}/scenes/${s.id}`} style={{ textDecoration: "none" }}>{s.title}</Link></td>
                   <td className="opt-col" style={{ whiteSpace: "nowrap" }}>
@@ -41,7 +42,7 @@ export default async function Scenes({ params }: { params: Promise<{ slug: strin
                   <td>
                     {s.ending ? <span className="tag tag-red">Fin</span>
                       : isDecision(s) ? s.choices.map((c) => c.to).join(", ")
-                      : <span className="muted">→ {s.goto}</span>}
+                      : <span className="muted goto"><Arrow size={11} /> {s.goto}</span>}
                   </td>
                   <td className="num opt-col">{s.script.filter((l) => "c" in l).length}</td>
                   <td className="num opt-col">{s.drawing?.plans?.length ?? 0}</td>

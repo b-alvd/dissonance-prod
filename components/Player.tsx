@@ -181,7 +181,9 @@ export default function Player({ ep, from, minChoices, maxChoices, facts }: Prop
           <aside className="drawer" aria-label="Parcours">
             <div className="drawer-head">
               <span className="h2">Parcours</span>
-              <button className="btn btn-ghost btn-sm" onClick={() => setDrawer(false)}>Fermer</button>
+              <button className="dialog-x" onClick={() => setDrawer(false)} aria-label="Fermer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
+              </button>
             </div>
             <div className="drawer-body">
               <ol className="hist-list">
