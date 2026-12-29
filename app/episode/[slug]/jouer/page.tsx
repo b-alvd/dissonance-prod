@@ -27,7 +27,7 @@ export default async function Jouer({
       from={from}
       minChoices={FORMAT.minChoices}
       maxChoices={FORMAT.maxChoices}
-      facts={{ scenes: a.sceneCount, endings: a.endingCount, min: a.minChoices, max: a.maxChoices }}
+      facts={{ scenes: a.sceneCount, endings: a.endingCount, min: a.minChoices, max: a.maxChoices, time: a.playTime?.avg }}
     />
   );
 }

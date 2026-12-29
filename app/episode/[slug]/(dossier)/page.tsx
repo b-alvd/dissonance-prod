@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Arrow from "@/components/Arrow";
 import PageHeader from "@/components/PageHeader";
 import { FORMAT, getEpisode } from "@/data/series";
-import { actTone, analyze, fmt, isDecision, targets } from "@/lib/graph";
+import { actTone, analyze, fmt, fmtPlay, isDecision, targets } from "@/lib/graph";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const ep = getEpisode((await params).slug);
@@ -44,9 +44,11 @@ export default async function Overview({ params }: { params: Promise<{ slug: str
           <div className="stat"><b>{fmt(a.pathCount)}</b><span>parcours possibles</span></div>
           <div className="stat"><b>{a.minChoices} à {a.maxChoices}</b><span>choix par parcours</span></div>
           <div className={`stat${ok ? "" : " warn"}`}><b>{fmt(a.avgChoices)}</b><span>choix en moyenne</span></div>
+          {a.playTime && <div className="stat"><b>{fmtPlay(a.playTime.avg)}</b><span>par partie en moyenne</span></div>}
         </section>
 
-        <section className="panel span-5">
+        <div className="span-5 col">
+        <section className="panel">
           <div className="panel-head">
             <h2 className="h2">Format</h2>
             <span className={`tag${ok ? "" : " tag-warn"}`}>{ok ? "Conforme" : "À revoir"}</span>
@@ -70,10 +72,26 @@ export default async function Overview({ params }: { params: Promise<{ slug: str
           </div>
         </section>
 
+        {a.playTime && (
+          <section className="panel">
+            <div className="panel-head">
+              <h2 className="h2">Durée</h2>
+              <span className="small muted">estimée</span>
+            </div>
+            <dl className="times">
+              <div><dt>Partie moyenne</dt><dd>{fmtPlay(a.playTime.avg)}</dd></div>
+              <div><dt>La plus courte</dt><dd>{fmtPlay(a.playTime.min)}</dd></div>
+              <div><dt>La plus longue</dt><dd>{fmtPlay(a.playTime.max)}</dd></div>
+              <div><dt>Toutes les scènes à la suite</dt><dd>{fmtPlay(a.playTime.all)}</dd></div>
+            </dl>
+          </section>
+        )}
+        </div>
+
         <section className="panel span-7">
           <div className="panel-head">
             <h2 className="h2">Fins</h2>
-            <span className="small muted">part des parcours</span>
+            <span className="small muted">{a.playTime ? "part des parcours, choix et durée" : "part des parcours et choix"}</span>
           </div>
           <div className="rows">
             {a.endings.map((e, i) => {
@@ -89,7 +107,10 @@ export default async function Overview({ params }: { params: Promise<{ slug: str
                     <span className="small" style={{ fontVariantNumeric: "tabular-nums" }}>{fmt(e.paths)} <span className="dim">· {endShares[i]} %</span></span>
                     <span className="meter"><i style={{ width: `${(e.paths / maxEnd) * 100}%` }} /></span>
                   </span>
-                  <span className="small muted range" style={{ textAlign: "right" }}>{e.minChoices} à {e.maxChoices}</span>
+                  <span className="small muted range">
+                    <span>{e.minChoices} à {e.maxChoices} choix</span>
+                    {a.playTime && <span>{fmt(e.minTime / 60)} à {fmt(e.maxTime / 60)} min</span>}
+                  </span>
                 </Link>
               );
             })}

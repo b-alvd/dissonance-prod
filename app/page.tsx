@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <div className="home">
       <section className="panel home-hero">
-        <Image src="/logo-v3.png" alt="Dissonance" width={1800} height={741} priority />
+        <span className="hero-mark"><Image src="/embleme.webp" alt="Dissonance" width={4096} height={4096} unoptimized priority /></span>
         <p className="tag-line">« {SERIES.tagline} »</p>
       </section>
 

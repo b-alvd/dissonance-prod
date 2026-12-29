@@ -3,14 +3,16 @@
  * Un épisode = un graphe de scènes numérotées (livre dont vous êtes le héros).
  */
 
-/** Une ligne de script : une réplique (c = personnage, d = indication, t = texte) ou une action (a). */
-export type Line = { c: string; d?: string; t: string } | { a: string };
+/** Une ligne de script : une réplique (c = personnage, d = indication, t = texte) une action (a) ou un paragraphe de récit entre deux répliques (p). */
+export type Line = { c: string; d?: string; t: string } | { a: string } | { p: string };
 
 export interface DrawingNotes {
   decor?: string;
   personnages?: string;
   lumiere?: string;
   plans?: string[];
+  /** Remarque de mise en scène, sous les plans. */
+  note?: string;
 }
 
 export interface Choice {
@@ -29,6 +31,8 @@ export interface Scene {
   title: string;
   /** id de l'acte (voir Episode.acts). */
   act: string;
+  /** Durée estimée à l’écran, en secondes. */
+  duration?: number;
   /** Paragraphes narratifs. */
   body: string[];
   script: Line[];
@@ -37,6 +41,8 @@ export interface Scene {
   choices: Choice[];
   /** Renvoi automatique (« Rendez-vous au … »), sans choix. */
   goto?: number;
+  /** Libellé du renvoi (« Embarquer »), si l’épisode en donne un. */
+  gotoLabel?: string;
   /** Présent uniquement sur les scènes de fin. */
   ending?: Ending;
 }

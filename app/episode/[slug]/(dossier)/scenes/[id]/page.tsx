@@ -5,7 +5,7 @@ import Chevron from "@/components/Chevron";
 import PageHeader from "@/components/PageHeader";
 import SceneView from "@/components/SceneView";
 import { EPISODES, getEpisode } from "@/data/series";
-import { analyze, fmt } from "@/lib/graph";
+import { analyze, fmt, fmtTime } from "@/lib/graph";
 
 export function generateStaticParams() {
   return EPISODES.flatMap((e) => e.scenes.map((s) => ({ slug: e.slug, id: String(s.id) })));
@@ -51,7 +51,7 @@ export default async function ScenePage({ params }: P) {
           {scene.goto != null && (
             <div className="opts">
               <Link className="opt" href={`${base}/scenes/${scene.goto}`}>
-                <span className="i"><Arrow size={14} /></span><span>Rendez-vous au {scene.goto}</span><span className="to">{title(scene.goto)}</span>
+                <span className="i"><Arrow size={14} /></span><span>{scene.gotoLabel ?? `Rendez-vous au ${scene.goto}`}</span><span className="to">{title(scene.goto)}</span>
               </Link>
             </div>
           )}
@@ -74,6 +74,7 @@ export default async function ScenePage({ params }: P) {
             ) : <p className="panel-body muted" style={{ margin: 0 }}>Début de l&apos;épisode.</p>}
           </section>
           <section className="panel panel-body small" style={{ display: "grid", gap: 6 }}>
+            {scene.duration && <div><b>{fmtTime(scene.duration)}</b> <span className="muted">environ à l&apos;écran</span></div>}
             <div><b>{fmt(a.through[scene.id] ?? 0)}</b> <span className="muted">parcours sur {fmt(a.pathCount)} passent ici</span></div>
             <div><b>{scene.script.filter((l) => "c" in l).length}</b> <span className="muted">répliques</span>, <b>{scene.drawing?.plans?.length ?? 0}</b> <span className="muted">plans</span></div>
           </section>

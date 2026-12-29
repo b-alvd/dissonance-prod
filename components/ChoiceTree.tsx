@@ -17,6 +17,7 @@ import {
   type NodeProps,
 } from "@xyflow/react";
 import type { Episode, Scene } from "@/lib/types";
+import { fmtTime } from "@/lib/graph";
 import Arrow from "./Arrow";
 
 const W = 172;
@@ -42,7 +43,7 @@ const nodeTypes = { scene: SceneNode };
 
 function out(s: Scene) {
   const t = s.choices.map((c) => ({ to: c.to, label: c.label, auto: false }));
-  if (s.goto != null) t.push({ to: s.goto, label: "Rendez-vous", auto: true });
+  if (s.goto != null) t.push({ to: s.goto, label: s.gotoLabel ?? "Rendez-vous", auto: true });
   return t;
 }
 
@@ -197,6 +198,7 @@ export default function ChoiceTree({
             </p>
             {sel.ending && <p className="morale" style={{ fontSize: 17 }}>{sel.ending.morale}</p>}
             <p className="muted" style={{ fontSize: 13 }}>
+              {sel.duration && <>{fmtTime(sel.duration)} environ.<br /></>}
               {through[sel.id] ?? 0} parcours sur {pathCount} passent ici ({Math.round(((through[sel.id] ?? 0) / pathCount) * 100)} %).
             </p>
 
@@ -206,7 +208,7 @@ export default function ChoiceTree({
                 <div style={{ marginTop: 6 }}>
                   {out(sel).map((t) => (
                     <button key={t.label} className="panel-opt" onClick={() => setSelected(t.to)}>
-                      {t.auto ? "Rendez-vous" : t.label}<span>{t.to}</span>
+                      {t.label}<span>{t.to}</span>
                     </button>
                   ))}
                 </div>

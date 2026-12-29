@@ -12,7 +12,6 @@ const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif", sty
 export const metadata: Metadata = {
   title: { default: "Dissonance", template: "%s · Dissonance" },
   description: "Saisons, épisodes, arbres à choix et simulateur de la série Dissonance.",
-  icons: { icon: "/embleme.png" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -21,6 +21,9 @@ export interface EndingStat {
   minChoices: number;
   maxChoices: number;
   shortest: number[];
+  /** Durée de la partie la plus courte et la plus longue vers cette fin, en secondes. */
+  minTime: number;
+  maxTime: number;
 }
 
 export interface Analysis {
@@ -35,6 +38,8 @@ export interface Analysis {
   inFormat: boolean;
   aboveFormat: number;
   sceneCount: number;
+  /** Durée d’une partie, en secondes (absente si une scène n’a pas de durée). */
+  playTime?: { min: number; max: number; avg: number; all: number };
   endingCount: number;
   decisionScenes: number;
   choiceCount: number;
@@ -47,10 +52,11 @@ export interface Analysis {
   histogram: Record<number, number>;
 }
 
-const cache = new Map<string, Analysis>();
+// Par épisode chargé (et non par nom) : si le contenu change, l’analyse est refaite.
+const cache = new WeakMap<Episode, Analysis>();
 
 export function analyze(ep: Episode): Analysis {
-  const hit = cache.get(ep.slug);
+  const hit = cache.get(ep);
   if (hit) return hit;
 
   const map = sceneMap(ep);
@@ -70,6 +76,7 @@ export function analyze(ep: Episode): Analysis {
   const histogram: Record<number, number> = {};
   const endings = new Map<number, EndingStat>();
   let pathCount = 0, total = 0, min = Infinity, max = 0, outOfFormat = 0, below = 0, above = 0;
+  let time = 0, timeMin = Infinity, timeMax = 0;
   let cycleReported = false;
 
   const stack: number[] = [];
@@ -84,11 +91,14 @@ export function analyze(ep: Episode): Analysis {
     }
     stack.push(id);
     onStack.add(id);
+    time += s.duration ?? 0;
     const d = decisions + (isDecision(s) ? 1 : 0);
     const out = targets(s).filter((t) => map.has(t));
     if (out.length === 0) {
       pathCount++;
       total += d;
+      timeMin = Math.min(timeMin, time);
+      timeMax = Math.max(timeMax, time);
       min = Math.min(min, d);
       max = Math.max(max, d);
       histogram[d] = (histogram[d] ?? 0) + 1;
@@ -96,18 +106,28 @@ export function analyze(ep: Episode): Analysis {
       if (d > FORMAT.maxChoices) above++;
       if (d < FORMAT.minChoices || d > FORMAT.maxChoices) outOfFormat++;
       for (const p of stack) through[p] = (through[p] ?? 0) + 1;
-      const e = endings.get(id) ?? { id, paths: 0, minChoices: Infinity, maxChoices: 0, shortest: [] };
+      const e = endings.get(id) ?? { id, paths: 0, minChoices: Infinity, maxChoices: 0, shortest: [], minTime: Infinity, maxTime: 0 };
       e.paths++;
+      e.minTime = Math.min(e.minTime, time);
+      e.maxTime = Math.max(e.maxTime, time);
       if (d < e.minChoices) { e.minChoices = d; e.shortest = [...stack]; }
       e.maxChoices = Math.max(e.maxChoices, d);
       endings.set(id, e);
     } else {
       for (const t of out) walk(t, d);
     }
+    time -= s.duration ?? 0;
     stack.pop();
     onStack.delete(id);
   };
   walk(ep.start, 0);
+
+  // Durée moyenne d’une partie où chaque choix est fait au hasard (même calcul que le dossier).
+  const averageTime = (id: number): number => {
+    const s = map.get(id)!;
+    const out = targets(s).filter((t) => map.has(t));
+    return (s.duration ?? 0) + (out.length ? out.reduce((n, t) => n + averageTime(t), 0) / out.length : 0);
+  };
 
   for (const s of ep.scenes) {
     if (!through[s.id]) issues.push(`La scène ${s.id} (« ${s.title} ») n'est jamais atteinte.`);
@@ -124,18 +144,19 @@ export function analyze(ep: Episode): Analysis {
     inFormat: pathCount > 0 && total / pathCount >= FORMAT.minChoices && total / pathCount <= FORMAT.maxChoices,
     aboveFormat: above,
     sceneCount: ep.scenes.length,
+    playTime: pathCount && !cycleReported && ep.scenes.every((s) => s.duration) ? { min: timeMin, max: timeMax, avg: averageTime(ep.start), all: ep.scenes.reduce((n, s) => n + (s.duration ?? 0), 0) } : undefined,
     endingCount: endingScenes.length,
     decisionScenes: ep.scenes.filter(isDecision).length,
     choiceCount: ep.scenes.reduce((n, s) => n + s.choices.length, 0),
     endings: endingScenes.map(
-      (s) => endings.get(s.id) ?? { id: s.id, paths: 0, minChoices: 0, maxChoices: 0, shortest: [] },
+      (s) => endings.get(s.id) ?? { id: s.id, paths: 0, minChoices: 0, maxChoices: 0, shortest: [], minTime: 0, maxTime: 0 },
     ),
     through,
     parents,
     issues,
     histogram,
   };
-  cache.set(ep.slug, result);
+  cache.set(ep, result);
   return result;
 }
 
@@ -146,6 +167,13 @@ export function actTone(ep: Episode, actId: string): string {
   const i = ep.acts.findIndex((a) => a.id === actId);
   return ACT_TONES[i % ACT_TONES.length] ?? ACT_TONES[0];
 }
+
+/** 145 → « 2 min 25 », 40 → « 40 s ». */
+export const fmtTime = (s: number) =>
+  s < 60 ? `${s} s` : `${Math.floor(s / 60)} min${s % 60 ? ` ${String(s % 60).padStart(2, "0")}` : ""}`;
+
+/** Durée d’une partie : une estimation, donc arrondie à la demi-minute. */
+export const fmtPlay = (s: number) => fmtTime(Math.round(s / 30) * 30);
 
 export const fmt = (n: number, digits = 0) =>
   n.toLocaleString("fr-FR", { maximumFractionDigits: digits, minimumFractionDigits: digits });

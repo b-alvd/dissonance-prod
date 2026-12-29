@@ -4,6 +4,7 @@ import type { Line, Scene } from "@/lib/types";
 const isScreenText = (p: string) => /^« [^a-z«»]+ »$/.test(p);
 
 function ScriptLine({ line }: { line: Line }) {
+  if ("p" in line) return <p className="narr">{line.p}</p>;
   if ("a" in line) return <p className="act-line">{line.a}</p>;
   const off = line.d?.startsWith("off");
   return (
@@ -30,6 +31,7 @@ export function DrawingNotes({ scene, open }: { scene: Scene; open?: boolean }) 
         {d.plans && d.plans.length > 0 && (
           <><dt>Plans</dt><dd><ol>{d.plans.map((p, i) => <li key={i}>{p}</li>)}</ol></dd></>
         )}
+        {d.note && <><dt>Note</dt><dd>{d.note}</dd></>}
       </dl>
     </details>
   );

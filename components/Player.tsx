@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Chevron from "./Chevron";
 import SceneView from "./SceneView";
 import { ambiance, ambianceBackground } from "@/lib/ambiance";
+import { fmtPlay } from "@/lib/graph";
 import { Hum } from "@/lib/hum";
 import type { Episode, Scene } from "@/lib/types";
 
@@ -19,7 +20,7 @@ interface Props {
   from?: number;
   minChoices: number;
   maxChoices: number;
-  facts: { scenes: number; endings: number; min: number; max: number };
+  facts: { scenes: number; endings: number; min: number; max: number; time?: number };
 }
 
 export default function Player({ ep, from, minChoices, maxChoices, facts }: Props) {
@@ -35,6 +36,7 @@ export default function Player({ ep, from, minChoices, maxChoices, facts }: Prop
   const current = map.get(steps[steps.length - 1].id) as Scene;
   const isChoice = (id: number) => (map.get(id)?.choices.length ?? 0) >= 2;
   const decisions = steps.slice(0, -1).filter((s) => isChoice(s.id)).length;
+  const played = steps.every((s) => map.get(s.id)?.duration) ? steps.reduce((n, s) => n + map.get(s.id)!.duration!, 0) : 0;
   const act = ep.acts.find((a) => a.id === current.act);
   const base = `/episode/${ep.slug}`;
   const colors = started ? ambiance(current.drawing?.lumiere) : ["#2b2770"];
@@ -114,6 +116,7 @@ export default function Player({ ep, from, minChoices, maxChoices, facts }: Prop
               <span className="tag">{facts.scenes} scènes</span>
               <span className="tag">{facts.endings} fins</span>
               <span className="tag">{facts.min} à {facts.max} choix</span>
+              {facts.time && <span className="tag">environ {fmtPlay(facts.time)}</span>}
             </div>
             <button className="btn btn-red" onClick={() => setStarted(true)} autoFocus>Commencer</button>
           </div>
@@ -141,8 +144,8 @@ export default function Player({ ep, from, minChoices, maxChoices, facts }: Prop
 
             {current.goto != null && (
               <div className="opts">
-                <button className="opt" onClick={() => go(current.goto!)}>
-                  <span className="i">↵</span><span>Continuer</span><span className="to">{current.goto}</span>
+                <button className="opt" onClick={() => go(current.goto!, current.gotoLabel)}>
+                  <span className="i">↵</span><span>{current.gotoLabel ?? "Continuer"}</span><span className="to">{current.goto}</span>
                 </button>
               </div>
             )}
@@ -159,7 +162,7 @@ export default function Player({ ep, from, minChoices, maxChoices, facts }: Prop
                   ))}
                 </div>
                 <p className="stats-line">
-                  {decisions} choix, {steps.length} scènes.{" "}
+                  {decisions} choix, {steps.length} scènes{played > 0 && <>, environ {fmtPlay(played)}</>}.{" "}
                   {startId === ep.start && (inFormat
                     ? <span className="muted">Dans la fourchette.</span>
                     : <span className="muted">Hors fourchette ({minChoices} à {maxChoices} choix).</span>)}

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHeader from "@/components/PageHeader";
 import { getEpisode } from "@/data/series";
@@ -12,8 +11,7 @@ export default async function Resume({ params }: { params: Promise<{ slug: strin
   const ep = getEpisode((await params).slug);
   if (!ep) notFound();
   const sujet = ep.sections.find((s) => s.title === "Le sujet")?.items[0]?.text;
-  // Les personnages qui ont un âge sont ceux qu'on suit ; les autres sont secondaires.
-  const main = ep.characters.filter((c) => c.age).slice(0, 4);
+  const notes = ep.sections.filter((s) => s.title !== "Le sujet");
 
   return (
     <>
@@ -30,19 +28,20 @@ export default async function Resume({ params }: { params: Promise<{ slug: strin
               <p className="resume-sujet">{sujet}</p>
             </section>
           )}
-          <section>
-            <div className="label">Personnages</div>
-            <ul className="resume-chars">
-              {main.map((c) => (
-                <li key={c.name}><b>{c.name}</b><span>{c.role.split(".")[0]}.</span></li>
-              ))}
-            </ul>
-            <Link href={`/episode/${ep.slug}/personnages`} className="btn btn-sm" style={{ marginTop: 12 }}>Tous les personnages</Link>
-          </section>
+          {notes.map((n) => (
+            <section key={n.title}>
+              <div className="label">{n.title}</div>
+              <div className="resume-note">
+                {n.items.map((it, i) => (
+                  <p key={i}>{it.term && <b>{it.term}. </b>}{it.text}</p>
+                ))}
+              </div>
+            </section>
+          ))}
           {ep.commonEnding && (
             <section>
               <div className="label">Dans toutes les fins</div>
-              <p className="quote" style={{ margin: "8px 0 0" }}>{ep.commonEnding.replace(/^Dans toutes les fins, /, "").replace(/^./, (m) => m.toUpperCase())}</p>
+              <p className="quote" style={{ margin: "8px 0 0" }}>{ep.commonEnding.replace(/^Dans (toutes les fins|chaque fin), /, "").replace(/^./, (m) => m.toUpperCase()).replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»")}</p>
             </section>
           )}
         </aside>

@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import logoTitre from "@/public/logo-titre.png";
+import zoranim from "@/public/zoranim.png";
 import FormatDialog from "./FormatDialog";
 
 export interface NavEpisode {
@@ -21,8 +23,7 @@ export default function AppShell({ episodes, children }: { episodes: NavEpisode[
     <>
       <header className="topbar">
         <Link href="/" className="brand" aria-label="Dissonance, accueil">
-          <Image className="brand-word" src="/wordmark-nav.png" alt="" width={697} height={48} unoptimized priority />
-          <Image className="brand-mark" src="/embleme-nav.png" alt="" width={109} height={96} unoptimized priority />
+          <span className="wordmark"><Image src={logoTitre} alt="" sizes="424px" priority /></span>
         </Link>
         <nav className="tnav">
           <Link href="/" className={`tlink${path === "/" ? " on" : ""}`}>Accueil</Link>
@@ -35,7 +36,7 @@ export default function AppShell({ episodes, children }: { episodes: NavEpisode[
         <div className="tright">
           <FormatDialog />
           <span className="made" title="Une production ZorAnim">
-            <Image src="/zoranim-nav.png" alt="Une production ZorAnim" width={540} height={144} unoptimized />
+            <Image src={zoranim} alt="Une production ZorAnim" sizes="98px" />
           </span>
         </div>
       </header>
